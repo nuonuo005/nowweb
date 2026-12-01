@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用免费 Apple 账号自签，在 iPhone 上安装 App Store 以外的兼容 App。图解 LiveContainer、SideStore、配对文件、登录 503 和每 7 天续签。">
+  <meta name="theme-color" content="#ffffff">
+  <title>解锁 iPhone 的隐藏玩法：免费安装第三方 APP · NUO NOTES</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20x='3'%20y='3'%20width='26'%20height='26'%20fill='white'%20stroke='%232457d6'/%3E%3Ctext%20x='8'%20y='24'%20font-size='22'%20font-family='serif'%20fill='%232457d6'%3EN%3C/text%3E%3C/svg%3E">
+  <script>(function(){var t=localStorage.getItem('nuo-demo-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=LXGW+WenKai:wght@400;700&amp;family=Noto+Serif+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="../article.css">
+  <link rel="stylesheet" href="../reading-refinement.css">
+  <link rel="stylesheet" href="../article-content.css">
+
+  <link rel="alternate" type="application/rss+xml" title="诺诺的小博客空间" href="../feed.xml">
+  <link rel="canonical" href="https://nuodve.xyz/posts/2026-12-01-iphone-sideloading.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="解锁 iPhone 的隐藏玩法：免费安装第三方 APP">
+  <meta property="og:description" content="用免费 Apple 账号自签，在 iPhone 上安装 App Store 以外的兼容 App。图解 LiveContainer、SideStore、配对文件、登录 503 和每 7 天续签。">
+  <meta property="og:url" content="https://nuodve.xyz/posts/2026-12-01-iphone-sideloading.html">
+  <meta property="og:image" content="https://nuodve.xyz/assets/articles/2026-12-01-iphone-sideloading/cover.jpg">
+  <meta property="og:image:width" content="2000">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="封面：解锁 iPhone 的隐藏玩法，免费安装第三方 APP">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    .sideload-figure { margin: 1.65rem 0 2rem; }
+    .sideload-figure--cover { margin-top: 0; }
+    .sideload-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--divider); border-radius: 7px; }
+    .sideload-figure a { display: block; }
+    .sideload-figure figcaption { margin-top: .6rem; color: var(--secondary); font-size: .85rem; line-height: 1.6; }
+    .sideload-content pre { max-width: 100%; overflow-x: auto; white-space: pre; padding: 1rem; background: var(--accent-soft); border: 1px solid var(--divider); }
+    .sideload-content pre code { white-space: pre; }
+    .sideload-content .sideload-renewal { padding: .8rem 1rem; background: var(--accent-soft); border-left: 2px solid var(--accent); }
+    .sideload-content h3 { scroll-margin-top: calc(var(--header-h) + 24px); }
+  </style>
+</head>
+<body class="article-page">
+  <a class="skip-link" href="#article-body">跳到正文</a>
+  <div class="article-progress" aria-hidden="true"><span></span></div>
+  <header class="site-header article-header" data-header>
+    <a class="brand" href="../index.html" aria-label="返回 NUO NOTES 首页"><span class="brand-mark">N</span><span><strong>诺诺的小博客空间</strong><small>NUO NOTES</small></span></a>
+    <nav class="desktop-nav" aria-label="文章导航"><a class="is-active" href="../index.html#writings">随笔</a><a href="../index.html#projects">作品</a><a href="../archive.html">归档</a><a href="../ai-resources.html">资源库</a><a href="../about.html">关于</a></nav>
+    <div class="header-actions"><button class="icon-button" type="button" data-theme-toggle aria-label="切换深浅主题"><svg class="sun" viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg><svg class="moon" viewbox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.3 8.3 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"></path></svg></button><a class="article-close" href="../index.html#writings" aria-label="返回随笔列表">返回 <span>↙</span></a></div>
+  </header>
+<main>
+  <article>
+    <header class="article-hero migrated-hero article-hero--text">
+      <div class="article-hero__grid"><div class="article-hero__copy">
+        <a class="article-back" href="../archive.html">← 返回文章归档</a>
+        <p class="article-kicker">NUO NOTES / 实用教程</p>
+        <h1>解锁 iPhone 的隐藏玩法：免费安装第三方 APP</h1>
+        <p class="article-deck">用免费 Apple 账号自签，在 iPhone 上安装 App Store 以外的兼容 App。图解 LiveContainer、SideStore、配对文件、登录 503 和每 7 天续签。</p>
+        <div class="article-meta"><time datetime="2026-12-01">2026-12-01</time></div>
+        <div class="article-tags"><span>iPhone 侧载</span><span>IPA 自签</span><span>SideStore</span></div>
+      </div></div>
+    </header>
+    <div class="article-layout">
+      <aside class="article-toc" aria-label="文章目录"><p>CONTENTS</p><nav><a href="#prepare" data-toc>准备工具</a><a href="#install" data-toc>首次安装</a><a href="#pairing" data-toc>导入配对文件</a><a href="#apple-id" data-toc>登录与 503 排查</a><a href="#refresh" data-toc>刷新签名</a><a href="#certificate" data-toc>导入证书</a><a href="#install-ipa" data-toc>装一个 App</a><a href="#renewal" data-toc>七天续签</a><a href="#credit" data-toc>出处说明</a></nav></aside>
+      <div class="article-prose migrated-prose" id="article-body">
+        <div class="migrated-content sideload-content">
+<figure class="sideload-figure sideload-figure--cover"><img src="../assets/articles/2026-12-01-iphone-sideloading/cover.jpg" alt="封面：解锁 iPhone 的隐藏玩法，免费安装第三方 APP" width="2000" height="800" fetchpriority="high" decoding="async"></figure>
+
+<p>有些 App 挺好用，就是没上架 App Store。比如你在网上看到一个国外开发者做的开源工具，想装到 iPhone 上试试，去商店搜了半天也搜不到。还有一种情况，你想把工作号和生活号分开，想在同一台 iPhone 上再装一个微信。那 App Store 以外的 App，要怎么装到手机上？</p>
+<p>先去开发者的项目页看看，有没有提供 <code>.ipa</code> 安装包。拿到可以安装的版本，再用侧载软件把它装到手机上。这篇就从怎么装这套工具开始讲。至于第二个微信能不能跑，要看具体版本，我这次没实测微信双开。</p>
+<p><strong>侧载软件是干什么的？</strong> IPA 可以理解成 iPhone 的 App 安装包。侧载工具用你自己的 Apple 账号给 App 签名，让 iPhone 能装上它。这里用的是带 SideStore 的 LiveContainer。兼容的 IPA 导进 LiveContainer 后，就从里面打开。签名快到期了，进 SideStore 续签。</p>
+<p class="sideload-renewal">用免费的 Apple 账号就能自签，<strong>签一次有效 7 天</strong>。麻烦的地方是，<strong>每 7 天得点一下续签</strong>。别等到过期，提前进 SideStore 点一次 <strong>Refresh All</strong>，看到剩余天数更新就续上了。 <a href="https://developer.apple.com/help/account/basics/about-your-developer-account">Apple 的免费账号签名说明</a></p>
+<p>下面先把自签工具装上，再用手机导入配对文件、登录 Apple ID、刷新签名，最后装一个自己的 IPA。我装的时候，配对文件先报了错，过了这一关又遇到登录 503。碰到同样的问题，直接看卡住的那一步就行。</p>
+<h2 id="prepare" data-article-section>1. 电脑和手机各要装什么？</h2>
+<figure class="sideload-figure"><a href="../assets/articles/2026-12-01-iphone-sideloading/01-prepare.png" aria-label="查看大图：准备电脑、数据线和相关工具"><img src="../assets/articles/2026-12-01-iphone-sideloading/01-prepare.png" alt="视频演示：准备电脑、数据线和相关工具" width="854" height="480" loading="lazy" decoding="async"></a><figcaption>准备电脑、数据线和相关工具</figcaption></figure>
+
+<p>先准备一个 Apple 账号和一根能传数据的线。下面两个工具现在就可以装，第三个等配对报错时再用。</p>
+<ul>
+<li><strong>电脑装 iloader</strong>。第一次用它把 <strong>LiveContainer + SideStore</strong> 装到 iPhone。<a href="https://iloader.app/">下载 iloader</a></li>
+<li><strong>手机装 LocalDevVPN</strong>。后面刷新签名的时候需要打开它。<a href="https://apps.apple.com/us/app/localdevvpn/id6755608044">App Store 下载</a></li>
+<li><strong>配对文件报错再用 idevice_pair</strong>。它装在电脑上，专门用来重新生成配对文件。<a href="https://github.com/jkcoxson/idevice_pair/releases/latest">下载 idevice_pair</a></li>
+</ul>
+<p>Windows 上如果缺苹果设备驱动，按官方说明先装 iTunes。 <a href="https://livecontainer.github.io/docs/installation/lc_sidestore">官方安装与版本说明</a></p>
+<h2 id="install" data-article-section>2. 第一次安装，先把 iPhone 接到电脑上</h2>
+<ol>
+<li>数据线连接电脑和 iPhone，解锁手机，按提示点 <strong>信任此电脑</strong>。</li>
+<li>打开 iloader。确认它识别到手机，用 Apple 账号登录，在安装列表选择 <strong>LiveContainer + SideStore</strong>，按提示完成安装。视频演示的是稳定版。</li>
+<li>在 iPhone 打开 <strong>设置 → 通用 → VPN 与设备管理</strong>，按系统提示信任安装时使用的开发者账号。</li>
+<li>如果系统要求开启开发者模式，进入 <strong>设置 → 隐私与安全性 → 开发者模式</strong>。手机重启后按提示确认，再打开 LiveContainer。</li>
+</ol>
+<figure class="sideload-figure"><a href="../assets/articles/2026-12-01-iphone-sideloading/02-install.png" aria-label="查看大图：首次安装和开发者模式"><img src="../assets/articles/2026-12-01-iphone-sideloading/02-install.png" alt="首次安装和开发者模式" width="1356" height="444" loading="lazy" decoding="async"></a><figcaption>首次安装和开发者模式</figcaption></figure>
+
+<h2 id="pairing" data-article-section>3. 导入配对文件，看到绿勾就可以继续</h2>
+<p>打开手机上的 LiveContainer，在 <strong>App / Apps</strong> 页点顶部的 <strong>SideStore</strong> 图标。它会让你选一个配对文件，后面续签时会用到。如果页面已经有绿色对勾，下面写着 <strong>Pairing file detected and loaded</strong>，点 <strong>Continue</strong> 去登录。</p>
+<figure class="sideload-figure"><a href="../assets/articles/2026-12-01-iphone-sideloading/03-open-sidestore.png" aria-label="查看大图：从 LiveContainer 进入内置 SideStore"><img src="../assets/articles/2026-12-01-iphone-sideloading/03-open-sidestore.png" alt="视频演示：从 LiveContainer 进入内置 SideStore" width="854" height="480" loading="lazy" decoding="async"></a><figcaption>从 LiveContainer 进入内置 SideStore</figcaption></figure>
+
+<h3>配对文件报格式冲突时，用 idevice_pair 重建</h3>
+<p>我在这里遇到的是配对文件格式冲突。如果你也看到 <strong>The pairing file format is ambiguous</strong>，或者页面说找不到可用的配对文件（<strong>No valid pairing file</strong>），把手机接回电脑，用 <strong>idevice_pair</strong> 重新做一个。我这台 iOS 26.4.1 用的是 <strong>Remote Pairing</strong>。 <a href="https://docs.sidestore.io/docs/troubleshooting/common-issues">SideStore 配对文件排查</a></p>
+<ol>
+<li>在电脑下载安装 <strong>idevice_pair</strong>。保持 iPhone 用 USB 连接并解锁，在工具里选中这台 iPhone。</li>
+<li>选择 <strong>Remote Pairing</strong>，点 <strong>Create</strong>。手机弹出配对或信任提示时，按提示确认。若使用低于 iOS 17.4 的设备，官方文档走的是 <strong>Lockdown → Load</strong>。</li>
+<li>文件生成后，在手机仍连接电脑时，点击工具里的 <strong>LiveContainer</strong> 目标按钮，把文件直接写入手机。若 SideStore 一直读取旧文件，可先在 <strong>Settings → Pairing File Management</strong> 重置旧配对记录，再退出应用并重新写入。</li>
+<li>彻底退出并重新打开 LiveContainer。进入内置 SideStore，在配对页面点 <strong>Select Pairing File</strong> 或 <strong>Choose Different File</strong>，到 <strong>我的 iPhone → LiveContainer → SideStore → Documents</strong> 选择 <code>ALTPairingFile.mobiledevicepairing</code>。</li>
+<li>确认页面显示 <strong>Pairing file detected and loaded</strong>，点 <strong>Continue</strong>。配对文件含有设备凭据，请留在自己的设备上。</li>
+</ol>
+<figure class="sideload-figure"><a href="../assets/articles/2026-12-01-iphone-sideloading/04-pairing.png" aria-label="查看大图：配对文件载入和 Apple ID 页面"><img src="../assets/articles/2026-12-01-iphone-sideloading/04-pairing.png" alt="配对文件载入和 Apple ID 页面" width="824" height="913" loading="lazy" decoding="async"></a><figcaption>配对文件载入和 Apple ID 页面</figcaption></figure>
+
+<h2 id="apple-id" data-article-section>4. 登录 Apple ID，遇到 503 或者登录不上去就在这里处理</h2>
+<figure class="sideload-figure"><a href="../assets/articles/2026-12-01-iphone-sideloading/05-apple-id.png" aria-label="查看大图：SideStore Settings 的 Apple ID 登录入口"><img src="../assets/articles/2026-12-01-iphone-sideloading/05-apple-id.png" alt="视频演示：SideStore Settings 的 Apple ID 登录入口" width="854" height="480" loading="lazy" decoding="async"></a><figcaption>SideStore Settings 的 Apple ID 登录入口</figcaption></figure>
+
+<p>点 <strong>Sign In with Apple ID</strong>，用刚才在电脑上安装时用的 Apple 账号登录，按提示验证。已经在 SideStore 主界面的话，点右下角 <strong>Settings</strong>，登录入口就在页面顶部。</p>
+<p>我这边过了配对那一步，点登录之后一直转圈，后来才弹出 503。如果你也卡在这里，先点左上角 <strong>Close</strong>。回到初始页面后，点底部的 <strong>Set Up Later</strong>，进 SideStore 的 <strong>Settings</strong>。</p>
+<figure class="sideload-figure"><a href="../assets/articles/2026-12-01-iphone-sideloading/06-sign-in-error.png" aria-label="查看大图：登录转圈和 503 报错"><img src="../assets/articles/2026-12-01-iphone-sideloading/06-sign-in-error.png" alt="登录转圈和 503 报错" width="824" height="913" loading="lazy" decoding="async"></a><figcaption>登录转圈和 503 报错</figcaption></figure>
+
+<p>看到弹窗写着 <strong>Failed to Sign In</strong>，再往下看一眼有没有 <strong>503 Service Temporarily Unavailable</strong>。配对文件已经有绿勾的话，可以先按下面的办法处理登录。 <a href="https://docs.sidestore.io/docs/troubleshooting/common-issues">SideStore 登录错误排查</a></p>
+<h3 id="anisette">关闭设备端 Anisette，改用远程服务器</h3>
+<ol>
+<li>打开内置 SideStore 右下角的 <strong>Settings</strong>。在下方 <strong>Advanced Settings</strong> 区域继续往下滑，点 <strong>User Customizations</strong>，在里面的 <strong>Anisette</strong> 分组关闭 <strong>On-Device Anisette</strong>。左图标出 <strong>Advanced Settings</strong>。往下滑进入 <strong>User Customizations</strong> 后，对照中图操作。</li>
+<li>返回 <strong>Settings → Anisette Servers</strong>，选择 <strong>SideStore (New)</strong>，并关掉该页的 <strong>Enable Auto Rotation</strong>。</li>
+<li>打开 <strong>Settings → User Customizations → Anisette Client Configuration</strong>。滑到 <strong>Remote Server Sync</strong>，点右侧 <strong>Fetch</strong>，等远程结果出来后点 <strong>Save as Overrides</strong>。同页上方的 <strong>Save Overrides</strong> 用来保存手动编辑的配置。右图红框标出了远程同步入口。</li>
+<li>回到 <strong>User Customizations → Reset adi.pb</strong>。保留 <strong>Keep Headers</strong>，再点 <strong>Reset &amp; Sign Out</strong>。看到 <strong>Cleared adi.pb!</strong> 后，从后台退出 LiveContainer，重新打开内置 SideStore，再登录。</li>
+<li>如果仍返回 503，可在 <strong>Anisette Servers</strong> 里选择备用项 <strong>jkcoxson</strong>，然后重新同步配置、保留标头重置并登录。 <a href="https://docs.sidestore.io/docs/troubleshooting/common-issues">SideStore 官方步骤和备用服务器</a></li>
+</ol>
+<figure class="sideload-figure"><a href="../assets/articles/2026-12-01-iphone-sideloading/07-anisette-settings.png" aria-label="查看大图：Advanced Settings、User Customizations 与 Fetch 三处入口"><img src="../assets/articles/2026-12-01-iphone-sideloading/07-anisette-settings.png" alt="Advanced Settings、User Customizations 与 Fetch 三处入口" width="1164" height="861" loading="lazy" decoding="async"></a><figcaption>Advanced Settings、User Customizations 与 Fetch 三处入口</figcaption></figure>
+
+<h3>换服务器后仍是 503，检查 Client Info</h3>
+<p>如果错误始终是 503，回到 <strong>User Customizations → Anisette Client Configuration</strong>，这次滑到页面顶部看 <strong>Client Info（X-Mme-Client-Info）</strong>。针对 2026 年 11 月的同类问题，有用户报告修正客户端标识后恢复登录。先记下当前值，再对照与你版本相近的反馈。下面是当时在 issue 中报告有效的一个值。 <a href="https://github.com/SideStore/SideStore/issues/1745">SideStore issue #1745</a></p>
+<pre><code class="language-text">&lt;MacBookPro13,3&gt; &lt;Mac OS X;26.6;25F84&gt; &lt;com.apple.AuthKit/1 (com.apple.akd/1.0)&gt;
+</code></pre>
+<p>修改后点 <strong>Save Overrides</strong>，退出应用重开再登录。如果需要清除旧验证状态，可在 <strong>Reset adi.pb</strong> 时保留 <strong>Keep Headers</strong>。手动配置保存后，再次 Fetch 并套用远程结果可能覆盖它。</p>
+<p>我这台手机后来能登录了，最后生效的是哪一项设置，这次没核实。如果你已经能登录，就直接往下刷签名。</p>
+<h2 id="refresh" data-article-section>5. 登录成功后，点一次 Refresh All</h2>
+<ol>
+<li>iPhone 连上 Wi-Fi，打开 <strong>LocalDevVPN → Connect</strong>。如果已经开着 Shadowrocket 等 VPN，且 LocalDevVPN 连不上，先断开正在使用的 VPN，再尝试连接。</li>
+<li>进入内置 <strong>SideStore → My Apps → Refresh All</strong>，等待完成。</li>
+<li>查看 LiveContainer 的签名有效期。免费账号刷新后通常会显示 <strong>7 DAYS</strong>。确认剩余天数已更新，再去导入证书。</li>
+</ol>
+<figure class="sideload-figure"><a href="../assets/articles/2026-12-01-iphone-sideloading/08-refresh.png" aria-label="查看大图：刷新签名和查看 7 DAYS"><img src="../assets/articles/2026-12-01-iphone-sideloading/08-refresh.png" alt="刷新签名和查看 7 DAYS" width="1356" height="444" loading="lazy" decoding="async"></a><figcaption>刷新签名和查看 7 DAYS</figcaption></figure>
+
+<p>如果刷新报连接或 VPN 错误，先检查 Wi-Fi 和 LocalDevVPN。只有明确报配对文件无效时，才回到第 3 步重建配对文件。 <a href="https://docs.sidestore.io/docs/troubleshooting/common-issues">SideStore 刷新与连接排查</a></p>
+<h2 id="certificate" data-article-section>6. 把证书导入 LiveContainer</h2>
+<p>刷新完成后，回到 LiveContainer，点 <strong>设置 → 从 SideStore 导入证书</strong>，按提示确认。等按钮变成 <strong>移除证书</strong>，再到 <strong>免 JIT 模式诊断 → Test JIT-Less Mode</strong> 跑一次测试。过了就可以挑个 App 试装。</p>
+<p>如果页面说找不到证书，回 SideStore 看看登录的是不是电脑上安装时那个账号，再确认 <strong>Refresh All</strong> 已经成功跑过一次。 <a href="https://livecontainer.github.io/docs/installation/lc_sidestore">LiveContainer 官方证书导入步骤</a></p>
+<figure class="sideload-figure"><a href="../assets/articles/2026-12-01-iphone-sideloading/09-certificate.png" aria-label="查看大图：从 SideStore 导入证书及查看免 JIT 模式诊断"><img src="../assets/articles/2026-12-01-iphone-sideloading/09-certificate.png" alt="视频演示：从 SideStore 导入证书及查看免 JIT 模式诊断" width="854" height="480" loading="lazy" decoding="async"></a><figcaption>从 SideStore 导入证书及查看免 JIT 模式诊断</figcaption></figure>
+
+<h2 id="install-ipa" data-article-section>7. 装一个你真的想用的 App</h2>
+<p>第一次先挑一个你真想用、来源又可靠的 App。打开 LiveContainer 的 <strong>App / Apps</strong> 页，点顶部 <strong>＋ → 通过 IPA 文件安装</strong>，从“文件”里选你的 IPA。导进去之后，在 LiveContainer 的列表里打开它，顺手试一下你最想用的那个功能。比如你装的是个阅读器，就导一本书进去，看看能不能翻页。</p>
+<figure class="sideload-figure"><a href="../assets/articles/2026-12-01-iphone-sideloading/10-install-ipa.png" aria-label="查看大图：从 LiveContainer 的＋入口导入 IPA"><img src="../assets/articles/2026-12-01-iphone-sideloading/10-install-ipa.png" alt="视频演示：从 LiveContainer 的＋入口导入 IPA" width="854" height="480" loading="lazy" decoding="async"></a><figcaption>从 LiveContainer 的＋入口导入 IPA</figcaption></figure>
+
+<h2 id="renewal" data-article-section>装好以后，每 7 天内手动续签一次</h2>
+<p>看一眼 <strong>My Apps</strong> 里还剩几天。快到期时，连上 Wi-Fi，打开 <strong>LocalDevVPN → Connect</strong>，再进内置 <strong>SideStore → My Apps</strong> 点一下 <strong>Refresh All</strong>。等刷新完成，看到剩余天数回到 <strong>7 DAYS</strong> 左右，这次就续上了。 <a href="https://docs.sidestore.io/docs/faq.html">SideStore 刷新说明</a></p>
+<p>系统升级后，如果 SideStore 明确提示配对文件失效，可以接回电脑，在 <strong>iloader → Manage Pairing File → LiveContainer → Place</strong> 重新放置文件。遇到格式冲突，再用第 3 步的 idevice_pair 重建。</p>
+<figure class="sideload-figure"><a href="../assets/articles/2026-12-01-iphone-sideloading/11-pairing-update.png" aria-label="查看大图：在电脑上管理和放置配对文件"><img src="../assets/articles/2026-12-01-iphone-sideloading/11-pairing-update.png" alt="视频演示：在电脑上管理和放置配对文件" width="854" height="480" loading="lazy" decoding="async"></a><figcaption>在电脑上管理和放置配对文件</figcaption></figure>
+
+<p>等第一个 App 能正常用，顺手按手机上显示的到期日设个提醒。以后想多装一个，回 LiveContainer 点加号就行。</p>
+<p>如果按钮位置和截图有出入，可以对照 <a href="https://livecontainer.github.io/docs/installation/lc_sidestore">LiveContainer + SideStore 官方安装与自签指南</a>。</p>
+<h2 id="credit" data-article-section>出处说明</h2>
+<p>这篇图文参考了 chaoahyl 的视频教程。我跟着视频安装后，把自己遇到的配对和登录问题也整理进了这篇文章。文中的安装演示截图来自原视频，想跟着视频操作的朋友可以点这里。 <a href="https://www.youtube.com/watch?v=bT5R09ga3B4">看 chaoahyl 的原视频</a></p>
+        </div>
+<footer class="article-end"><span>END OF NOTE</span><p>写于 2026-12-01 · 诺诺</p><div><a href="../index.html#writings">← 返回随笔</a><a href="../archive.html">浏览归档 →</a></div></footer></div></div></article></main><button class="article-top" type="button" data-back-top aria-label="回到文章顶部">↑</button><script src="../article.js"></script></body></html>
