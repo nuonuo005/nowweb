@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="记录我为什么做稿渡、如何把一个 Obsidian 插件做到可用，以及适配公众号与 X 草稿箱时踩过的四个坑。">
+  <meta name="theme-color" content="#ffffff">
+  <title>从写完稿硬压 4 天，到 3 分钟双发公众号 + X 长文：手搓 Obsidian 插件「稿渡」的完整踩坑复盘 · NUO NOTES</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20x='3'%20y='3'%20width='26'%20height='26'%20fill='white'%20stroke='%232457d6'/%3E%3Ctext%20x='8'%20y='24'%20font-size='22'%20font-family='serif'%20fill='%232457d6'%3EN%3C/text%3E%3C/svg%3E">
+  <script>(function(){var t=localStorage.getItem('nuo-demo-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=LXGW+WenKai:wght@400;700&amp;family=Noto+Serif+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="../article.css">
+  <link rel="stylesheet" href="../reading-refinement.css">
+  <link rel="stylesheet" href="../article-content.css">
+
+  <link rel="alternate" type="application/rss+xml" title="诺诺的小博客空间" href="../feed.xml">
+  <link rel="canonical" href="https://nuodve.xyz/posts/2026-12-05-gaodu-development-notes.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="从写完稿硬压 4 天，到 3 分钟双发公众号 + X 长文：手搓 Obsidian 插件「稿渡」的完整踩坑复盘">
+  <meta property="og:description" content="记录我为什么做稿渡、如何把一个 Obsidian 插件做到可用，以及适配公众号与 X 草稿箱时踩过的四个坑。">
+  <meta property="og:url" content="https://nuodve.xyz/posts/2026-12-05-gaodu-development-notes.html">
+  <meta property="og:image" content="https://nuodve.xyz/assets/articles/2026-12-05-gaodu-development-notes/cover.jpg">
+  <meta property="og:image:width" content="1983">
+  <meta property="og:image:height" content="793">
+  <meta property="og:image:alt" content="稿渡 · X-W 双平台写作工作台">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="article:published_time" content="2026-12-05">
+  <meta property="article:modified_time" content="2026-12-07">
+</head>
+<body class="article-page">
+  <a class="skip-link" href="#article-body">跳到正文</a>
+  <div class="article-progress" aria-hidden="true"><span></span></div>
+  <header class="site-header article-header" data-header>
+    <a class="brand" href="../index.html" aria-label="返回 NUO NOTES 首页"><span class="brand-mark">N</span><span><strong>诺诺的小博客空间</strong><small>NUO NOTES</small></span></a>
+    <nav class="desktop-nav" aria-label="文章导航"><a class="is-active" href="../index.html#writings">随笔</a><a href="../index.html#projects">作品</a><a href="../archive.html">归档</a><a href="../ai-resources.html">资源库</a><a href="../about.html">关于</a></nav>
+    <div class="header-actions"><button class="icon-button" type="button" data-theme-toggle aria-label="切换深浅主题"><svg class="sun" viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg><svg class="moon" viewbox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.3 8.3 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"></path></svg></button><a class="article-close" href="../index.html#writings" aria-label="返回随笔列表">返回 <span>↙</span></a></div>
+  </header>
+<main>
+  <article>
+    <header class="article-hero migrated-hero article-hero--text">
+      <div class="article-hero__grid"><div class="article-hero__copy">
+        <a class="article-back" href="../archive.html">← 返回文章归档</a>
+        <p class="article-kicker">NUO NOTES / 开发复盘</p>
+        <h1>从写完稿硬压 4 天，到 3 分钟双发公众号 + X 长文：手搓 Obsidian 插件「稿渡」的完整踩坑复盘</h1>
+        <p class="article-deck">记录我为什么做稿渡、如何把一个 Obsidian 插件做到可用，以及适配公众号与 X 草稿箱时踩过的四个坑。</p>
+        <div class="article-meta"><time datetime="2026-12-05">2026-12-05</time><span>更新于 <time datetime="2026-12-07">2026-12-07</time></span></div>
+        <div class="article-tags"><span>稿渡</span><span>Obsidian</span><span>独立开发</span></div>
+      </div></div>
+    </header>
+    <div class="article-layout">
+      <aside class="article-toc" aria-label="文章目录"><p>CONTENTS</p><nav><a href="#why" data-toc>做稿渡的初衷</a><a href="#development" data-toc>开发过程</a><a href="#pitfalls" data-toc>双发踩坑记录</a><a href="#ai-writing" data-toc>用 AI 润色长文</a><a href="#closing" data-toc>结语</a></nav></aside>
+      <div class="article-prose migrated-prose" id="article-body">
+        <div class="migrated-content">
+<figure><img src="../assets/articles/2026-12-05-gaodu-development-notes/cover.jpg" alt="稿渡 · X-W 双平台写作工作台" width="1983" height="793" fetchpriority="high" decoding="async"></figure>
+
+<p>写长文本来就是件挺磨人的事。</p>
+<p>先问你一个很实在的问题：<strong>平时你要写一篇长文，是直接在平台草稿箱里硬敲，还是在别的地方写完再搬过去？</strong></p>
+<p>我自己强烈推荐在 <strong>Obsidian</strong> 里写。先把大概思路和整篇稿子在本地一口气写完，敲下最后一个句号的同时，这篇文章就已经稳稳沉淀在你自己的知识库里了——不怕网页刷新丢稿，以后想翻出来查资料、改写成系列，一秒就能搜到。</p>
+<p>可真正让人头大的麻烦，恰恰出在“写完之后准备上传”那一刻。这篇不吹技术多牛，专门写给还没动过手做插件、但平时也被长文发布折磨过的大多数人：聊聊我做 <strong>Obsidian 双发插件「稿渡 · X-W」</strong> 的真实初衷、从零做出来的完整流程，以及动手后一定会撞上的几个硬坑。</p>
+<hr>
+<h2 id="why" data-article-section>一、做「稿渡」的初衷：全是被“复制粘贴不带图片”逼出来的</h2>
+<p>以前我在 Obsidian 里写完一篇带七八张图的长文，准备发到 X 长文（X Articles）时，第一反应就是全选复制粘贴。结果一粘过去直接傻眼：<strong>复制文字根本不能一下子全贴上去，因为本地图片带不过去</strong>，还得一张张手动重新上传、对齐位置，折腾一圈耐心全没了。</p>
+<p>实在受不了这种机械搬运，我就想着能不能做一个从 Obsidian 直接把图文送到 X 长文草稿箱的功能。起步时我借鉴了一位开源大佬的思路，不过原方案只针对 X 平台。</p>
+<p>我当时琢磨了一下：既然都动手折腾了，不如把<strong>微信公众号</strong>也顺手一起做进去。</p>
+<p>可真上手才发现，这两个平台的数据结构和规矩完全是两码事：X 长文采用平台固定样式，重在别踩不兼容语法的坑；微信公众号却极吃排版，字体、行距、配色、标题组件缺一不可。于是我干脆把整套公众号排版也做了进去，后面用着顺手，又一路把<strong>公众号的 AI 润色、AI 排版、AI 检阅</strong>，以及<strong>专门针对 X 平台的规则检测</strong>全部补齐了。</p>
+<figure><a href="../assets/articles/2026-12-05-gaodu-development-notes/01.webp" aria-label="查看大图：稿渡插件微信公众号工作台与字体序号面板"><img src="../assets/articles/2026-12-05-gaodu-development-notes/01.webp" alt="稿渡插件微信公众号工作台与字体序号面板" width="2400" height="1613" loading="lazy" decoding="async"></a><figcaption>稿渡插件微信公众号工作台与字体序号面板</figcaption></figure>
+<hr>
+<h2 id="development" data-article-section>二、给还没动过手的人看：我是按哪 4 步把它磨出来的</h2>
+<p>很多没自己做过插件的朋友，一听“开发插件”就觉得门槛高得吓人。其实我自己从头做到尾，拆开看就 4 步，顺序千万别反：</p>
+<ol>
+<li><strong>先做目标规划</strong>：别一上来想着做个大而全的神器。我最开始只钉死一件事——解决“在 Obsidian 写完，图文一键直达 X 长文和公众号草稿箱，不用手工传图重排版”。</li>
+<li><strong>再自己定 UI 设计</strong>：整个插件的界面都是我自己一版版画出来、改出来的。我的要求特别简单：<strong>不要搞得花里胡哨，干净、素雅、常用功能一眼找得到，自己看着舒服就 OK</strong>。最后敲定了顶部切平台、中间手机/宽屏实时预览、右侧抽屉精调、左下角放 AI 入口的结构。</li>
+<li><strong>拿真稿子疯狂测试，把测不通的地方一个个抠出来</strong>：写代码时看着全绿，真拿自己写的长文去跑，不成功的地方立刻全暴露。后面大半精力其实都花在给这些测试失败的细节打补丁。</li>
+<li><strong>把 X 长文的格式规则全塞进平台里</strong>：不用靠脑子记哪些语法 X 不支持，直接在插件里写死检测和自动清理。</li>
+</ol>
+<p>这一套全部打通之后，现在的发稿体验特别解压：<strong>写完长文，点一下「推送草稿箱」，图文自动传进 X 长文（或微信公众号）草稿箱里，我过去扫一眼确认没问题，点发送，一篇长文就做出来了。</strong></p>
+<figure><a href="../assets/articles/2026-12-05-gaodu-development-notes/02.webp" aria-label="查看大图：稿渡插件 8 套配色、自定义品牌色与视觉组件面板"><img src="../assets/articles/2026-12-05-gaodu-development-notes/02.webp" alt="稿渡插件 8 套配色、自定义品牌色与视觉组件面板" width="2400" height="1613" loading="lazy" decoding="async"></a><figcaption>稿渡插件 8 套配色、自定义品牌色与视觉组件面板</figcaption></figure>
+<hr>
+<h2 id="pitfalls" data-article-section>三、实测踩出来的 4 个硬坑（双发长文早晚都会撞上）</h2>
+<p>不管你打不打算自己做插件，只要你在用 Obsidian 往公众号和 X 长文发内容，下面这 4 个坑几乎绕不开，我把当时怎么踩的、怎么解的直接摊开：</p>
+<h3>坑 1：微信 <code>40005</code> 图片上传报错，查到怀疑人生</h3>
+<p>本地图片明明好好的，往公众号草稿箱推的时候，微信接口动不动就甩回一个冷冰冰的 <code>40005</code>。排查半天才揪出两个极隐蔽的原因：从网页或 X 存下来的图，很多文件名后缀写着 <code>.png</code>，文件头里其实是 WebP 或 JPEG；再加上文件名带中文和空格，微信直接拒收。最后在上传前加了一层文件头字节嗅探、自动转码和文件名清洗，才彻底治好。</p>
+<h3>坑 2：没封面卡死发不出去，换个 Wi-Fi 立刻报 <code>40164</code></h3>
+<p>微信接口有两个特别磨人的硬规矩：一是没有封面图就不让建草稿，哪怕你只想先存篇纯文字草稿也不行；二是必须把当前网络的公网出口 IP 加进白名单，换个 Wi-Fi 或开关代理，IP 一变马上拦你 <code>40164</code>。</p>
+<p>解法很直接：没选封面时，插件按当前配色和标题自动生成一张 <code>900×383</code> 简洁标题封面顶上；白名单问题则直接在设置页做成了一套自检台——点一下「查询出口 IP」并一键复制，再点「测试连接」和「测试 AI 连接」，绿灯亮了再发稿，彻底告别盲猜。</p>
+<figure><a href="../assets/articles/2026-12-05-gaodu-development-notes/03.webp" aria-label="查看大图：设置页一键查询公网出口 IP、公众号连接测试与 AI 连接测试"><img src="../assets/articles/2026-12-05-gaodu-development-notes/03.webp" alt="设置页一键查询公网出口 IP、公众号连接测试与 AI 连接测试" width="1720" height="1960" loading="lazy" decoding="async"></a><figcaption>设置页一键查询公网出口 IP、公众号连接测试与 AI 连接测试</figcaption></figure>
+<h3>坑 3：AI 润色和排版如果不设边界，反而越改越别扭</h3>
+<p>刚接上 AI 时我拿几篇旧文一测，立刻发现了问题：普通 AI 润色特别爱往里塞“值得注意的是、综上所述、赋能、抓手”这种报告腔，把真人写的大白话改成汇报材料；而 AI 排版如果给的视觉组件太少，排完满篇千篇一律。</p>
+<p>所以我改了三条死规矩：</p>
+<ul>
+<li><strong>提示词全部公开可见、人人可改</strong>：预设了少数派风、暖纸杂志风、干货清单风、口播大白话等模板，不满意直接改提示词存成自己的默认。</li>
+<li><strong>AI 排版绝不改原文一字</strong>，结果页支持左右并排对照、「定位下一处重点」跳转，每项改动都能单独开关。</li>
+<li><strong>AI 润色和 AI 检阅全部逐段红绿对比</strong>：红删除线是要删的字，绿底色是要加的字，不想改的段落取消勾选就跳过，看中哪一段还能点「仅采纳此段」；不想改文风只想发前抓错别字和标点硬伤，直接跑「AI 检阅」就行。</li>
+</ul>
+<figure><a href="../assets/articles/2026-12-05-gaodu-development-notes/04.webp" aria-label="查看大图：AI 排版左右并排对照与逐项勾选"><img src="../assets/articles/2026-12-05-gaodu-development-notes/04.webp" alt="AI 排版左右并排对照与逐项勾选" width="2400" height="1665" loading="lazy" decoding="async"></a><figcaption>AI 排版左右并排对照与逐项勾选</figcaption></figure>
+<figure><a href="../assets/articles/2026-12-05-gaodu-development-notes/05.webp" aria-label="查看大图：AI 润色提示词模板与 AI 检阅错别字纠错清单"><img src="../assets/articles/2026-12-05-gaodu-development-notes/05.webp" alt="AI 润色提示词模板与 AI 检阅错别字纠错清单" width="2400" height="1463" loading="lazy" decoding="async"></a><figcaption>AI 润色提示词模板与 AI 检阅错别字纠错清单</figcaption></figure>
+<h3>坑 4：X 长文静默吞语法，靠脑子记过两周准忘</h3>
+<p>X 长文和公众号完全是两套排版数据，下面这 <strong>7 个高频雷区</strong> 我自己踩过一遍，发 X 前对照扫一眼能省掉一半返工：</p>
+<ol>
+<li><strong>裸 HTML 与视频标签</strong>：推送时会被整段丢弃，视频要改用标准 Markdown 媒体语法。</li>
+<li><strong>多级嵌套列表</strong>：二级、三级缩进子列表会被静默吞掉，只留一级列表。</li>
+<li><strong>LaTeX 数学公式</strong>：X 不会渲染，会把 <code>$E=mc^2$</code> 源码原样晾在正文里。</li>
+<li><strong>Obsidian Callout 提示块</strong>：不会渲染成彩色卡片，<code>[!TIP]</code> 会直接露馅。</li>
+<li><strong>高亮标记与笔记双链</strong>：双等号高亮和双方括号双链都会原样显示符号。</li>
+<li><strong>4 列以上宽表格</strong>：X 手机端极易挤压截断，宽表最好转成要点列表或图片。</li>
+<li><strong>行内代码与四级以下标题</strong>：行内代码会降成普通正文，H4 及更深标题会被压扁。</li>
+</ol>
+<p>为了不靠脑子硬背，我在稿渡的 X 视图里让正文继续居中干净显示，右上角放一枚悬浮规则胶囊随时查；<strong>文章里真混进了不支持的块，直接在正文里套红框标红提醒</strong>。点推送草稿箱时勾上「自动兼容清理」，只清理发送副本，本地 Obsidian 原稿一字不改。</p>
+<figure><a href="../assets/articles/2026-12-05-gaodu-development-notes/06.webp" aria-label="查看大图：X 文章居中预览、右上角规则浮层与正文标红提醒"><img src="../assets/articles/2026-12-05-gaodu-development-notes/06.webp" alt="X 文章居中预览、右上角规则浮层与正文标红提醒" width="2400" height="1467" loading="lazy" decoding="async"></a><figcaption>X 文章居中预览、右上角规则浮层与正文标红提醒</figcaption></figure>
+<hr>
+<h2 id="ai-writing" data-article-section>四、写给平时不太写长文的人：怎么用 AI 润色写出一篇潇洒长文</h2>
+<p>聊完做插件的坑，我还想顺带给<strong>平时不太敢写长文、或者觉得写长文太累的人</strong>提一个小建议。</p>
+<p>很多人其实脑子里有干货、有真实踩坑经历，只是对着空白文档憋两三千字太痛苦，或者写完一看觉得句子干巴巴的、不好意思发。</p>
+<p>你完全可以换个路子：<strong>别一上来追求文采，先在 Obsidian 里像跟朋友聊天一样，把你想表达的核心意思、过程和观点用大白话全敲下来；写完之后，把你的意思交给 AI 润色。</strong></p>
+<p>记住一点就行：别让 AI 替你胡编新观点，只让它<strong>保留你原本想表达的基本意思和说话口吻</strong>，帮你把啰嗦废字砍掉、把缠绕长句顺开、把错别字和标点扫干净。你在红绿对比里挑着采纳几段，一篇读起来很顺、很潇洒，又完全带着你个人味道的长文就出来了。</p>
+<hr>
+<h2 id="closing" data-article-section>最后说两句</h2>
+<p>以前写完一篇长文，一想到后面还要复制粘贴、一张张传图、折腾排版和修兼容，好几次硬生生把稿子在本地压了三四天。现在从 Obsidian 写完、顺稿、一键推送草稿箱，看一眼没问题直接点发送，阻力没了，写东西的劲头自然回来了。</p>
+<p>关于「稿渡」的 GitHub 下载地址、Obsidian 和浏览器两个压缩包怎么装、公众号白名单怎么配，以及 3 套默认 AI 提示词全文，我都单独整理进了配套的《实战手册》里，想直接装上试手的去主页翻另一篇就能照着跑通。</p>
+<p>你平时写长文习惯在草稿箱直接敲，还是在 Obsidian 这类本地工具里写？遇到过最烦的上传或排版坑是什么，评论区聊聊。</p>
+
+<p><a href="2026-12-05-gaodu-user-guide.html">阅读稿渡安装与使用手册 →</a></p>
+        </div>
+        <footer class="article-end"><span>END OF NOTE</span><p>写于 2026-12-05 · 诺诺</p><div><a href="../index.html#writings">← 返回随笔</a><a href="../archive.html">浏览归档 →</a></div></footer>
+      </div>
+    </div>
+  </article>
+</main>
+<button class="article-top" type="button" data-back-top aria-label="回到文章顶部">↑</button>
+<script src="../article.js"></script>
+</body>
+</html>

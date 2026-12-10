@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用三篇 Obsidian 长文实测 Gemini Notebook 的漫画功能。附操作流程、生成与修订提示词，以及三套共 15 页实测漫画。">
+  <meta name="theme-color" content="#ffffff">
+  <title>榨干 NotebookLM 新版漫画：核心操作、可控提示词与知识库实战手册 · NUO NOTES</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20x='3'%20y='3'%20width='26'%20height='26'%20fill='white'%20stroke='%232457d6'/%3E%3Ctext%20x='8'%20y='24'%20font-size='22'%20font-family='serif'%20fill='%232457d6'%3EN%3C/text%3E%3C/svg%3E">
+  <script>(function(){var t=localStorage.getItem('nuo-demo-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=LXGW+WenKai:wght@400;700&amp;family=Noto+Serif+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="../article.css">
+  <link rel="stylesheet" href="../reading-refinement.css">
+  <link rel="stylesheet" href="../article-content.css">
+
+  <link rel="alternate" type="application/rss+xml" title="诺诺的小博客空间" href="../feed.xml">
+  <link rel="canonical" href="https://nuodve.xyz/posts/2026-12-09-notebooklm-comics.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="榨干 NotebookLM 新版漫画：核心操作、可控提示词与知识库实战手册">
+  <meta property="og:description" content="用三篇 Obsidian 长文实测 Gemini Notebook 的漫画功能。附操作流程、生成与修订提示词，以及三套共 15 页实测漫画。">
+  <meta property="og:url" content="https://nuodve.xyz/posts/2026-12-09-notebooklm-comics.html">
+  <meta property="og:image" content="https://nuodve.xyz/assets/articles/2026-12-09-notebooklm-comics/cover.jpg">
+  <meta property="og:image:width" content="1983">
+  <meta property="og:image:height" content="793">
+  <meta property="og:image:alt" content="封面：NotebookLM 新版漫画硬核落地实战手册">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="article:published_time" content="2026-12-09">
+  <meta property="article:modified_time" content="2026-12-10">
+</head>
+<body class="article-page">
+  <a class="skip-link" href="#article-body">跳到正文</a>
+  <div class="article-progress" aria-hidden="true"><span></span></div>
+  <header class="site-header article-header" data-header>
+    <a class="brand" href="../index.html" aria-label="返回 NUO NOTES 首页"><span class="brand-mark">N</span><span><strong>诺诺的小博客空间</strong><small>NUO NOTES</small></span></a>
+    <nav class="desktop-nav" aria-label="文章导航"><a class="is-active" href="../index.html#writings">随笔</a><a href="../index.html#projects">作品</a><a href="../archive.html">归档</a><a href="../ai-resources.html">资源库</a><a href="../about.html">关于</a></nav>
+    <div class="header-actions"><button class="icon-button" type="button" data-theme-toggle aria-label="切换深浅主题"><svg class="sun" viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg><svg class="moon" viewbox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.3 8.3 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"></path></svg></button><a class="article-close" href="../index.html#writings" aria-label="返回随笔列表">返回 <span>↙</span></a></div>
+  </header>
+<main>
+  <article>
+    <header class="article-hero migrated-hero article-hero--text">
+      <div class="article-hero__grid"><div class="article-hero__copy">
+        <a class="article-back" href="../archive.html">← 返回文章归档</a>
+        <p class="article-kicker">NUO NOTES / AI 实践</p>
+        <h1>榨干 NotebookLM 新版漫画：核心操作、可控提示词与知识库实战手册</h1>
+        <p class="article-deck">用三篇 Obsidian 长文实测 Gemini Notebook 的漫画功能。附操作流程、生成与修订提示词，以及三套共 15 页实测漫画。</p>
+        <div class="article-meta"><time datetime="2026-12-09">2026-12-09</time><span>更新于 <time datetime="2026-12-10">2026-12-10</time></span></div>
+        <div class="article-tags"><span>NotebookLM</span><span>AI 漫画</span><span>知识库</span></div>
+      </div></div>
+    </header>
+    <div class="article-layout">
+      <aside class="article-toc" aria-label="文章目录"><p>CONTENTS</p><nav><a href="#notebook-workflow" data-toc>NotebookLM 工作流</a><a href="#comics-workflow" data-toc>漫画生成与修订</a><a href="#examples" data-toc>三套实测漫画</a><a href="#knowledge-base" data-toc>知识库与个人博客</a><a href="#conclusion" data-toc>结语</a></nav></aside>
+      <div class="article-prose migrated-prose" id="article-body">
+        <div class="migrated-content">
+<figure><img src="../assets/articles/2026-12-09-notebooklm-comics/cover.jpg" alt="封面：NotebookLM 新版漫画硬核落地实战手册" width="1983" height="793" fetchpriority="high" decoding="async"></figure>
+
+<p>2026 年 12 月 8 日，Google 为 <strong>Gemini Notebook</strong>（原 NotebookLM）推出原生漫画功能。打开 Studio 就能把笔记或灵感生成多格漫画，设置风格、语言、画幅和长度，还可以在生成后继续修订。<a href="https://blog.google/innovation-and-ai/products/gemini-notebook/comic/">Google 官方发布说明</a></p>
+<p>这次撑起漫画效果的底层模型是 <strong>Nano Banana 3</strong>。以前用 AI 做多格漫画，中文对白经常糊成乱码、人物换一格就换脸，这次直接把简体中文清晰度和跨页人物一致性拉稳了。目前首批向 <strong>Google AI Pro 和 Ultra</strong> 订阅用户推送，免费用户后续逐步开放。</p>
+<p>我第一时间把自己 Obsidian 知识库里的 3 篇长文丢进去跑出 3 套、共 15 张成图。但这篇不只晒漫画——如果你手里有 Google AI Pro 会员，却只拿 NotebookLM 做过一两次总结，其实浪费了它大半实力。下面结合实拍界面、4 张核心图解和 15 张真实漫画，从<strong>吃透 NotebookLM 深度操作</strong>、<strong>把新版漫画变成可控、可复用的知识资产（附提示词）</strong>，一直讲到<strong>怎么用它搭自己的知识库和个人博客，把 Pro 权益榨干</strong>。</p>
+<hr>
+<h2 id="notebook-workflow" data-article-section>一、把 NotebookLM 真正用透：来源驱动、溯源反哺与 Studio 全家桶</h2>
+<p>很多人第一次打开 NotebookLM，以为它只是另一个 ChatGPT 聊天框，随便问两句就关掉了。其实它和普通聊天 AI 最大的分水岭只有一句话：<strong>普通 AI 靠满网猜，NotebookLM 严格围绕你上传的资料工作，回答里的引用可以点开查看出处，方便自己回到原文核对。</strong></p>
+<p>打开网页端（右上角带 <code>PRO</code> 标即可看到最新漫画入口），整个工作台是清晰的左、中、右三栏：</p>
+<figure><a href="../assets/articles/2026-12-09-notebooklm-comics/01.webp" aria-label="查看大图：NotebookLM（Gemini Notebook）三栏主界面"><img src="../assets/articles/2026-12-09-notebooklm-comics/01.webp" alt="NotebookLM（Gemini Notebook）三栏主界面" width="1024" height="467" loading="lazy" decoding="async"></a><figcaption>NotebookLM（Gemini Notebook）三栏主界面</figcaption></figure>
+<p>想真正把这套三栏界面用出深度，关键是跑通下面这张「<strong>多模态进料 → 选源溯源问答 → 笔记反哺 → Studio 输出</strong>」闭环：</p>
+<figure><a href="../assets/articles/2026-12-09-notebooklm-comics/02.webp" aria-label="查看大图：NotebookLM 来源驱动与溯源反哺操作闭环"><img src="../assets/articles/2026-12-09-notebooklm-comics/02.webp" alt="NotebookLM 来源驱动与溯源反哺操作闭环" width="2400" height="1440" loading="lazy" decoding="async"></a><figcaption>NotebookLM 来源驱动与溯源反哺操作闭环</figcaption></figure>
+<h3>1. 左栏与中栏：4 个老玩家每天都在用的操作细节</h3>
+<ul>
+<li><strong>多格式进料 + Fast Research 主动找料</strong>：点左栏「<code>+ 添加来源</code>」，可以把 PDF、Word、Markdown 笔记、Google Docs/Slides/Sheets、网页 URL、公开 YouTube 视频链接、音频甚至图片一股脑喂进去（单文件最高支持 <strong>50 万字或 200 MB</strong>）。手头没现成资料时，直接用左栏的 <code>Web / Fast Research</code> 搜索框先搜网、挑高质量网页再一键导进来源，相当于“先找料、再入库”一条龙。</li>
+<li><strong>单源精准勾选（防串味铁律）</strong>：左栏每一份来源后面都有独立勾选框。一个笔记本里哪怕存了 50 篇资料，你提问或生成成品前，<strong>只勾当前主题那 1–3 篇</strong>，AI 就只会盯着这几份文件回答，绝不会被其他笔记带偏。</li>
+<li><strong>点击引用编号直跳原文</strong>：中栏回答中会出现 <code>[1][2]</code> 引用角标，点一下左侧立刻高亮定位到原文档对应段落。写深度长文、写论文或者核对数据，这一招极省时间。</li>
+<li><strong>保存为笔记并反哺回来源（知识越用越厚）</strong>：在中栏聊出特别好的大纲、对比结论或复盘卡片，点下方的「<strong>保存为笔记（Save to note）</strong>」留下来；随后可以把它一键<strong>转为新来源</strong>。普通笔记默认不会自动参与问答，转成来源并勾选后，AI 就能踩着你沉淀好的中间结论继续往下深挖。</li>
+</ul>
+<h3>2. 右栏 Studio 全家桶：别只看表面按钮，高阶开关都在里面</h3>
+<p>再看右侧 <strong>Studio</strong> 面板，现在已经集齐了 9 个重量级成品工具，<strong>12 月 8 日新上架的「漫画」就在第三行最左侧</strong>：</p>
+<figure><a href="../assets/articles/2026-12-09-notebooklm-comics/03.webp" aria-label="查看大图：Studio 面板全部功能与 3 本实测漫画列表"><img src="../assets/articles/2026-12-09-notebooklm-comics/03.webp" alt="Studio 面板全部功能与 3 本实测漫画列表" width="1024" height="549" loading="lazy" decoding="async"></a><figcaption>Studio 面板全部功能与 3 本实测漫画列表</figcaption></figure>
+<p>很多人点一下按钮就等默认结果，其实<strong>点开每个工具的设置项，才是拉开差距的地方</strong>。我把这 9 个能力的高阶玩法和适用场景压成了一张速查卡：</p>
+<figure><a href="../assets/articles/2026-12-09-notebooklm-comics/04.webp" aria-label="查看大图：Studio 全家桶高阶玩法速查卡"><img src="../assets/articles/2026-12-09-notebooklm-comics/04.webp" alt="Studio 全家桶高阶玩法速查卡" width="2400" height="1440" loading="lazy" decoding="async"></a><figcaption>Studio 全家桶高阶玩法速查卡</figcaption></figure>
+<p>挑几个平时最好用的细说：</p>
+<ul>
+<li><strong>音频概览（双人播客已经进化到 4 种模式）</strong>：默认是 6–15 分钟的双人深入对谈 <strong>Deep Dive</strong>；但点进设置还能切到 2 分钟内单人极速提纯的 <strong>Brief</strong>（开会/考前突击）、专门给你文章或方案挑刺找漏洞的 <strong>Critique</strong>，以及两位主持人故意站对立面交锋压测观点的 <strong>Debate</strong>。生成前还能填自定义指令指定讨论重点；播放时支持<strong>交互模式随时插话追问</strong>，手机端还能离线下载通勤听。</li>
+<li><strong>演示文稿（一键生成成品 PPT）</strong>：区分两种模式——<strong>详细演示文稿</strong>（信息完整，适合直接发给同事读）和<strong>演示用幻灯片</strong>（精简留白，适合自己上台讲），支持指定受众、风格、篇幅，生成后还能逐页修订并导出 PDF。</li>
+<li><strong>视频概览 &amp; 信息图</strong>：视频概览能定制视觉风格，把枯燥文档做成带配音的可视化演示视频；信息图能把长报告直接浓缩成一张结构长图。</li>
+<li><strong>思维导图 &amp; 报告 &amp; 闪卡/测验</strong>：啃大部头论文或长文档时，先出思维导图看全局结构（点击任意分支，中栏立刻围绕该分支继续拆解）；报告支持一键出学习指南、FAQ 或简报；闪卡和测验支持自选难度、卡壳点 <strong>Explain</strong> 看原出处解释，并标记「记住了 / 没记住」追踪复习进度。</li>
+</ul>
+<p>顺带提一句算力规则：Google 已经把以前死板的“每日固定次数”改成了<strong>动态算力池 + 每 5 小时滚动刷新</strong>（含周上限），生成面板左下角会直接显示当前已用和本次估算用量，方便你安排节奏。</p>
+<hr>
+<h2 id="comics-workflow" data-article-section>二、新版「漫画」怎么用好：面板规则 + 可控、可复用的提示词工作流</h2>
+<p>点开右侧 Studio 里的**「漫画」<strong>，会弹出下面这个</strong>「自定义漫画」**窗口。先把界面上这 5 个真实控件用顺：</p>
+<figure><a href="../assets/articles/2026-12-09-notebooklm-comics/05.webp" aria-label="查看大图：自定义漫画设置面板"><img src="../assets/articles/2026-12-09-notebooklm-comics/05.webp" alt="自定义漫画设置面板" width="722" height="724" loading="lazy" decoding="async"></a><figcaption>自定义漫画设置面板</figcaption></figure>
+<ol>
+<li><strong>来源（最关键）</strong>：点开「<code>来源</code>」，<strong>强烈建议一次只勾 1 篇目标文章</strong>。看上面 Studio 列表截图就能发现，我跑出的 3 套漫画全都标着「<code>1 个来源</code>」，这样主题最纯、完全不串味。</li>
+<li><strong>视觉风格</strong>：内置 <strong>默认、水彩、可爱、奇幻</strong> 4 套风格。工具说明和实操教程选「可爱」或「默认」信息最清晰；想靠反差感发社媒吸睛，可以切「奇幻」或「水彩」。</li>
+<li><strong>语言、格式和时长</strong>：语言选「<strong>中文（简体）</strong>」；电脑看或插进长文选「<strong>横向</strong>」，发小红书或手机端刷条漫切「<strong>纵向</strong>」；时长选「<strong>中</strong>」，实测每套稳稳输出 5 页高清图。</li>
+<li><strong>描述您要创作的漫画</strong>：留空时它会自动决定侧重点（要么提炼核心用点，要么抽主流程）；想让产出真正听你的话，必须用好这个框。</li>
+<li><strong>AI 用量与局部修改</strong>：生成前看一眼左下角估算用量；出图后某页有小瑕疵或错字，直接点开该页用 <strong>Revise（修改）</strong> 局部点修，不用整套重抽浪费算力。</li>
+</ol>
+<h3>把漫画变成「可控、可复用的知识资产」：4 步控场法与万能提示词</h3>
+<p>如果只是随手点一键生成，偶尔会遇到重点跑偏、关键排错步骤被删掉，或者不同文章画风人物全不统一的情况。想把新版漫画真正变成一套<strong>可控、可复用的个人知识资产</strong>，照着下面这 4 步跑最稳：</p>
+<figure><a href="../assets/articles/2026-12-09-notebooklm-comics/06.webp" aria-label="查看大图：新版漫画可控生产工作流"><img src="../assets/articles/2026-12-09-notebooklm-comics/06.webp" alt="新版漫画可控生产工作流" width="2400" height="1440" loading="lazy" decoding="async"></a><figcaption>新版漫画可控生产工作流</figcaption></figure>
+<ul>
+<li><strong>第一步：单源勾选 + 固定角色卡</strong>。想把同一系列笔记做成固定 IP 连载，单独建一篇 200 字的 <code>角色与画风设定.md</code> 传进笔记本（写明固定主角外貌、穿衣和画风），每次生成时勾选「设定文档 + 目标文章」两份源，整套连载的人物就能彻底统一。</li>
+<li><strong>第二步：Chat 先定 5 页脚本</strong>。遇到长教程或带排错分支的笔记，先在中间 Chat 框让它列出一版 5 页分镜提纲，明确标出哪两处关键坑不能删，审过一遍再复制进 Studio 的描述框。</li>
+<li><strong>第三步：直接套用下面 3 套可复用提示词模板</strong>（粘进「描述您要创作的漫画」按需填空）：</li>
+</ul>
+<p><strong>模板 A：知识库「30 秒防吃灰复习卡」（提炼核心用点与底层原理）</strong></p>
+<pre><code class="language-text">请仅基于当前勾选的来源文章，创作一篇 5 页的简体中文知识复习漫画，目标是让我 30 秒回忆起这篇文章最核心的设计原理和适用场景。
+
+角色设定：设定两位现代角色——一位是遇到具体痛点的普通用户，一位是冷静拆解原理的专家，全程保持外貌和服装一致。
+结构要求：
+- 第 1 页：直接抛出不使用该方法时的真实痛点与时间损耗。
+- 第 2–4 页：提炼文章最核心的 3 个底层机制或核心优势，每一页用一个具象的视觉隐喻来画（如保护罩、流水线、红绿闸门、正反分屏对比），不要堆砌繁琐的菜单点击步骤。
+- 第 5 页：展示落地后的结果对比，并用一句 20 字以内的顺口溜总结全文心法。
+画面要求：对话气泡精炼，每格不超过 2 句对白；电脑或手机屏幕里不要塞密密麻麻的小字，避免小字模糊。
+</code></pre>
+<p><strong>模板 B：保姆级「防踩坑实操指南」（锁死关键步骤与报错排查）</strong></p>
+<pre><code class="language-text">请将来源文章改编为 5 页实操避坑漫画，受众是准备动手照着做的新手，绝不能只画顺利流程而删掉报错排查。
+
+必须保留的核心节点：
+1. 准备工作与第一步启动动作（明确区分在电脑操作还是手机操作，不要画混设备）；
+2. 文中最容易卡住的 2 个真实报错与排查动作（【填入你的报错名，例如：配对文件冲突用 idevice_pair 重建 / 登录 503 关闭 On-Device Anisette】）；
+3. 长期维护或复盘自检清单。
+视觉要求：采用清晰的现代科普漫画风，用红色叉号或禁止印章标出常见错误做法，用绿色对勾标出正确动作；对白直接保留原文中的关键英文按钮名与数字参数，确保零拼写错误。
+</code></pre>
+<p><strong>模板 C：社媒传播「手机竖屏科普条漫」（适配小红书 / 公众号扫读）</strong></p>
+<pre><code class="language-text">请把当前来源的核心方法改写成适合手机端竖屏阅读的科普条漫，画风清新明快、留白充足、字体大而清晰。
+
+叙事节奏：
+- 开头第 1 格直接用强反差冲突留人（如“折腾半天翻车 vs 换个思路一次过”）；
+- 中段用“错误示范 vs 正确示范”的同屏对照讲清核心差异；
+- 结尾给出一个今晚就能上手的 3 步极简清单。
+硬性约束：全篇对白口语化，像朋友聊天不端着；单格文字尽量控制在 25 字以内，不要在背景屏幕里塞无关英文装饰字。
+</code></pre>
+<ul>
+<li><strong>第四步：局部出错别重抽，用 <code>Revise</code> 精准点修</strong>。停在出错那一页点「修改」，按「位置 + 原问题 + 改成什么 + 其余不动」直接下指令：</li>
+</ul>
+<pre><code class="language-text">请仅修改当前页的以下两处，其余人物表情、构图和对话气泡全部保持不变：
+1. 将画面中【具体位置，如左侧电脑屏幕】上的错字/界面修改为【正确内容】，去掉背景杂乱装饰小字；
+2. 保持整体画风与色调光影一致。
+</code></pre>
+<hr>
+<h2 id="examples" data-article-section>三、3 篇真实帖子实测：直接看它跑出来的 15 张全图</h2>
+<p>下面直接展示我把 Obsidian 里的 3 篇真实长文，分别按「1 个来源」丢进 NotebookLM 后跑出来的全套成品。</p>
+<h3>案例 1：软件实战手册 → 《稿渡插件使用说明》</h3>
+<p><a href="2026-12-05-gaodu-user-guide.html">阅读《稿渡插件实战手册》</a></p>
+<p>我先把这篇写给 Obsidian 用户的「稿渡」插件实战手册放了进去，用<strong>可爱风格 + 横向 + 中</strong>，它自动起名叫《原稿一字不改，三分钟双发公众号与X》，直接吐出下面这 5 张图，把双发痛点、原稿锁定和副本清洗的核心用点讲得明明白白：</p>
+<figure><a href="../assets/articles/2026-12-09-notebooklm-comics/07.webp" aria-label="查看大图：稿渡漫画第1页"><img src="../assets/articles/2026-12-09-notebooklm-comics/07.webp" alt="稿渡漫画第1页" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption>稿渡漫画第1页</figcaption></figure>
+<figure><a href="../assets/articles/2026-12-09-notebooklm-comics/08.webp" aria-label="查看大图：稿渡漫画第2页"><img src="../assets/articles/2026-12-09-notebooklm-comics/08.webp" alt="稿渡漫画第2页" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption>稿渡漫画第2页</figcaption></figure>
+<figure><a href="../assets/articles/2026-12-09-notebooklm-comics/09.webp" aria-label="查看大图：稿渡漫画第3页"><img src="../assets/articles/2026-12-09-notebooklm-comics/09.webp" alt="稿渡漫画第3页" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption>稿渡漫画第3页</figcaption></figure>
+<figure><a href="../assets/articles/2026-12-09-notebooklm-comics/10.webp" aria-label="查看大图：稿渡漫画第4页"><img src="../assets/articles/2026-12-09-notebooklm-comics/10.webp" alt="稿渡漫画第4页" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption>稿渡漫画第4页</figcaption></figure>
+<figure><a href="../assets/articles/2026-12-09-notebooklm-comics/11.webp" aria-label="查看大图：稿渡漫画第5页"><img src="../assets/articles/2026-12-09-notebooklm-comics/11.webp" alt="稿渡漫画第5页" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption>稿渡漫画第5页</figcaption></figure>
+<p>看完这 5 张图我觉得效果很好，于是顺手把另外两篇不同题材的帖子也丢了进去继续测。</p>
+<hr>
+<h3>案例 2：AI 视频提示词教程 → 《超写实真人一镜到底视频提示词教程》</h3>
+<p><a href="2026-12-08-muse-one-shot-prompt.html">阅读《Muse 超写实一镜到底提示词教程》</a></p>
+<p>这篇文章拆解了我全网 16 万播放的 Muse 超写实真人一镜到底视频，讲的是怎么先锁死 6 条硬规格和人物/场景两张参考图，再按秒分开步骤去写动作、台词排除项和物理细节。丢进漫画后，它直接生成了下面这 5 张步骤图（《一张拍摄单，告别AI视频翻车》）：</p>
+<figure><a href="../assets/articles/2026-12-09-notebooklm-comics/12.webp" aria-label="查看大图：超写实视频漫画第1页"><img src="../assets/articles/2026-12-09-notebooklm-comics/12.webp" alt="超写实视频漫画第1页" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption>超写实视频漫画第1页</figcaption></figure>
+<figure><a href="../assets/articles/2026-12-09-notebooklm-comics/13.webp" aria-label="查看大图：超写实视频漫画第2页"><img src="../assets/articles/2026-12-09-notebooklm-comics/13.webp" alt="超写实视频漫画第2页" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption>超写实视频漫画第2页</figcaption></figure>
+<figure><a href="../assets/articles/2026-12-09-notebooklm-comics/14.webp" aria-label="查看大图：超写实视频漫画第3页"><img src="../assets/articles/2026-12-09-notebooklm-comics/14.webp" alt="超写实视频漫画第3页" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption>超写实视频漫画第3页</figcaption></figure>
+<figure><a href="../assets/articles/2026-12-09-notebooklm-comics/15.webp" aria-label="查看大图：超写实视频漫画第4页"><img src="../assets/articles/2026-12-09-notebooklm-comics/15.webp" alt="超写实视频漫画第4页" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption>超写实视频漫画第4页</figcaption></figure>
+<figure><a href="../assets/articles/2026-12-09-notebooklm-comics/16.webp" aria-label="查看大图：超写实视频漫画第5页"><img src="../assets/articles/2026-12-09-notebooklm-comics/16.webp" alt="超写实视频漫画第5页" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption>超写实视频漫画第5页</figcaption></figure>
+<hr>
+<h3>案例 3：极客教程换奇幻风 → 《iPhone 不越狱侧载指南》</h3>
+<p><a href="2026-12-01-iphone-sideloading.html">阅读《iPhone 不越狱侧载指南》</a></p>
+<p>第三篇是我的 iPhone 免越狱侧载教程。这次我在面板里换成了**「奇幻」**风格，它自动生成了《苹果手机免越狱装软件的秘密》，用魔法通行证和手提箱把自签原理、容器安装和每 7 天续签画成了下面这 5 张图：</p>
+<figure><a href="../assets/articles/2026-12-09-notebooklm-comics/17.webp" aria-label="查看大图：iPhone侧载漫画第1页"><img src="../assets/articles/2026-12-09-notebooklm-comics/17.webp" alt="iPhone侧载漫画第1页" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption>iPhone侧载漫画第1页</figcaption></figure>
+<figure><a href="../assets/articles/2026-12-09-notebooklm-comics/18.webp" aria-label="查看大图：iPhone侧载漫画第2页"><img src="../assets/articles/2026-12-09-notebooklm-comics/18.webp" alt="iPhone侧载漫画第2页" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption>iPhone侧载漫画第2页</figcaption></figure>
+<figure><a href="../assets/articles/2026-12-09-notebooklm-comics/19.webp" aria-label="查看大图：iPhone侧载漫画第3页"><img src="../assets/articles/2026-12-09-notebooklm-comics/19.webp" alt="iPhone侧载漫画第3页" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption>iPhone侧载漫画第3页</figcaption></figure>
+<figure><a href="../assets/articles/2026-12-09-notebooklm-comics/20.webp" aria-label="查看大图：iPhone侧载漫画第4页"><img src="../assets/articles/2026-12-09-notebooklm-comics/20.webp" alt="iPhone侧载漫画第4页" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption>iPhone侧载漫画第4页</figcaption></figure>
+<figure><a href="../assets/articles/2026-12-09-notebooklm-comics/21.webp" aria-label="查看大图：iPhone侧载漫画第5页"><img src="../assets/articles/2026-12-09-notebooklm-comics/21.webp" alt="iPhone侧载漫画第5页" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption>iPhone侧载漫画第5页</figcaption></figure>
+<hr>
+<h2 id="knowledge-base" data-article-section>四、不止画漫画：榨干 Google AI Pro，把知识沉淀成个人长期资产</h2>
+<p>聊完漫画，最后想说一个比漫画本身更值钱的事：<strong>怎么把每个月 19.99 美元的 Google AI Pro 发挥到极致，让自己的知识真正快速沉淀下来？</strong></p>
+<p>先看一眼免费版和 Pro 版的核心差距，以及除了画漫画之外，最值得跑通的 4 个高频场景：</p>
+<figure><a href="../assets/articles/2026-12-09-notebooklm-comics/22.webp" aria-label="查看大图：榨干 Google AI Pro：个人知识沉淀与一鱼多吃全景"><img src="../assets/articles/2026-12-09-notebooklm-comics/22.webp" alt="榨干 Google AI Pro：个人知识沉淀与一鱼多吃全景" width="2400" height="1440" loading="lazy" decoding="async"></a><figcaption>榨干 Google AI Pro：个人知识沉淀与一鱼多吃全景</figcaption></figure>
+<p>从容量就能看出来，免费版（100 个笔记本、单本 50 个来源）适合零散尝鲜；而 <strong>Google AI Pro 直接给到了 500 个笔记本、单本高达 300 个来源</strong>（单文件依然 50 万字上限），再加上优先算力池、Nano Banana 3 原生漫画，以及和 Gemini 主站的生态打通，它完全可以承担起你个人知识体系的“云端加工厂”：</p>
+<ol>
+<li><strong>搭一套不会吃灰的私有知识库（Obsidian + NotebookLM 双引擎）</strong>
+Obsidian 负责本地私有存储、日常卡片记录和安静写作；每攒完一个专题（比如你的 AI 工具实测、投资读书笔记、技术踩坑合集），定期导进对应的 NotebookLM 笔记本。单本 300 源的容量，足以装下你一整年的专题积累。以后遇到老问题，直接跨篇提问、查历史方案，再也不用翻半天文件夹。</li>
+<li><strong>个人博客与长文写作的「带出处的资料库」</strong>
+写个人博客、公众号或 X 长文最怕两件事：一是素材太散理不清，二是让普通 AI 帮写时它乱编数据。最顺手的是<strong>双屏工作流</strong>：右屏放 NotebookLM，导入你收集的原始资料、论文、采访记录和历史笔记，通过回答里的可点击引用编号核对事实；左屏在 Obsidian 里用自己的话成稿。发个人博客时，还可以顺手把 NotebookLM 生成的<strong>音频概览直接嵌在文章顶部当“语音导读”</strong>，给读者一个可以边做其他事边听的版本。</li>
+<li><strong>打通 Gemini 主站与手机端，让碎片时间全变成沉淀</strong>
+因为同属 Google 生态，你在 <strong>Gemini 主站</strong>对话时可以直接引用 NotebookLM 里的知识库，把大模型的深度推理和你的私有资料无缝合体。手机端（Android / iOS）同样打通了输入输出：在手机浏览器或 YouTube 刷到干货直接一键分享进笔记本，通勤路上离线听双人播客、刷闪卡测验、竖屏刷刚转好的知识漫画。</li>
+<li><strong>一份调研“一鱼五吃”，把内容复利拉满</strong>
+以前啃完一套资料只产出一篇文章，现在喂进同一个 NotebookLM 笔记本，一套来源可以顺手输出 5 种可复用资产：<strong>个人博客/长文底稿 + X 与公众号配图漫画 + 分享演示 PPT + 播客语音版 + 小红书信息图</strong>。</li>
+</ol>
+<hr>
+<h2 id="conclusion" data-article-section>最后的结论</h2>
+<p>很多人买完 Google AI Pro，每天只用它聊聊天、改改文案，用不到两成实力。</p>
+<p>把 NotebookLM（Gemini Notebook）用深之后，我最大的感受是：<strong>它不是一个“用完即走”的文档总结器，而是把你零散收集的网页、PDF 和本地 Obsidian 笔记，批量加工成“可控、可追溯、可复用知识资产”的核心中枢。</strong></p>
+<p>输入端用来源勾选和溯源引用守住事实底线，输出端用音频、PPT、思维导图、闪卡和最新上线的漫画，把同一份知识变成好读、好听、好记、好传播的多形态成品。如果你已经在为 Pro 付费，或者正打算把自己的知识库和个人博客真正做起来，今晚就选一个专题建好笔记本，按上面这套闭环跑一遍，你的知识沉淀速度会快得完全不一样。</p>
+        </div>
+        <footer class="article-end"><span>END OF NOTE</span><p>写于 2026-12-09 · 诺诺</p><div><a href="../index.html#writings">← 返回随笔</a><a href="../archive.html">浏览归档 →</a></div></footer>
+      </div>
+    </div>
+  </article>
+</main>
+<button class="article-top" type="button" data-back-top aria-label="回到文章顶部">↑</button>
+<script src="../article.js"></script>
+</body>
+</html>
