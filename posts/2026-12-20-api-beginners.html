@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用会议纪要的例子讲清 API，图解 Base URL、API Key、模型名和常见报错。">
+  <meta name="theme-color" content="#ffffff">
+  <title>API 零基础入门：给 AI 软件接上大模型，地址、密钥和模型名怎么填？ · NUO NOTES</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20x='3'%20y='3'%20width='26'%20height='26'%20fill='white'%20stroke='%232457d6'/%3E%3Ctext%20x='8'%20y='24'%20font-size='22'%20font-family='serif'%20fill='%232457d6'%3EN%3C/text%3E%3C/svg%3E">
+  <script>(function(){var t=localStorage.getItem('nuo-demo-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=LXGW+WenKai:wght@400;700&amp;family=Noto+Serif+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="../article.css">
+  <link rel="stylesheet" href="../reading-refinement.css">
+  <link rel="stylesheet" href="../article-content.css">
+
+  <link rel="alternate" type="application/rss+xml" title="诺诺的小博客空间" href="../feed.xml">
+  <link rel="canonical" href="https://nuodve.xyz/posts/2026-12-20-api-beginners.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="API 零基础入门：给 AI 软件接上大模型，地址、密钥和模型名怎么填？">
+  <meta property="og:description" content="用会议纪要的例子讲清 API，图解 Base URL、API Key、模型名和常见报错。">
+  <meta property="og:url" content="https://nuodve.xyz/posts/2026-12-20-api-beginners.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="https://nuodve.xyz/assets/articles/2026-12-20-api-beginners/cover.webp">
+  <meta property="og:image:width" content="2000">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="API 零基础入门">
+  <meta property="article:published_time" content="2026-12-20">
+</head>
+<body class="article-page">
+  <a class="skip-link" href="#article-body">跳到正文</a>
+  <div class="article-progress" aria-hidden="true"><span></span></div>
+  <header class="site-header article-header" data-header>
+    <a class="brand" href="../index.html" aria-label="返回 NUO NOTES 首页"><span class="brand-mark">N</span><span><strong>诺诺的小博客空间</strong><small>NUO NOTES</small></span></a>
+    <nav class="desktop-nav" aria-label="文章导航"><a class="is-active" href="../index.html#writings">随笔</a><a href="../index.html#projects">作品</a><a href="../archive.html">归档</a><a href="../ai-resources.html">资源库</a><a href="../about.html">关于</a></nav>
+    <div class="header-actions"><button class="icon-button" type="button" data-theme-toggle aria-label="切换深浅主题"><svg class="sun" viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg><svg class="moon" viewbox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.3 8.3 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"></path></svg></button><a class="article-close" href="../index.html#writings" aria-label="返回随笔列表">返回 <span>↙</span></a></div>
+  </header>
+<main>
+  <article>
+    <header class="article-hero migrated-hero article-hero--text">
+      <div class="article-hero__grid"><div class="article-hero__copy">
+        <a class="article-back" href="../archive.html">← 返回文章归档</a>
+        <p class="article-kicker">API 入门</p>
+        <h1>API 零基础入门：给 AI 软件接上大模型，地址、密钥和模型名怎么填？</h1>
+        <p class="article-deck">用会议纪要的例子讲清 API，图解 Base URL、API Key、模型名和常见报错。</p>
+        <div class="article-meta"><time datetime="2026-12-20">2026-12-20</time></div>
+        <div class="article-tags"><span>API</span><span>大模型</span><span>零基础</span></div>
+      </div></div>
+    </header>
+    <div class="article-layout">
+      <aside class="article-toc" aria-label="页面目录"><p>目录</p><nav><a href="#section-1" data-toc>一、API 是什么？它怎么帮你整理会议记录？</a><a href="#section-2" data-toc>二、去哪拿 API？3 条途径优缺点一次说清</a><a href="#section-3" data-toc>三、「API 兼容性」到底是什么？为什么都在提 OpenAI 兼容？</a><a href="#section-4" data-toc>四、网址请求（Request / URL / Endpoint）到底在发生什么？</a><a href="#section-5" data-toc>五、/v1 和后面的路径，分别代表什么？</a><a href="#section-6" data-toc>六、打开 AI 软件，地址、密钥和模型名怎么填？</a><a href="#section-7" data-toc>七、新手填 API 最容易翻车的 3 个坑，怎么救？</a><a href="#section-8" data-toc>八、5 分钟上手清单 + 一段可直接复制的排错提示词</a><a href="#section-9" data-toc>往期精选</a></nav></aside>
+      <div class="article-prose migrated-prose" id="article-body">
+        <div class="migrated-content">
+<figure><img src="../assets/articles/2026-12-20-api-beginners/cover.webp" alt="API 零基础入门" width="2000" height="800" fetchpriority="high" decoding="async"></figure>
+
+<p>假如你在 Obsidian 里记了一场会，想让 AI 帮你整理出一份待办清单，列清楚谁负责、哪天交。</p>
+<p>最直接的办法，是把会议记录复制到 AI 的聊天窗口，等它整理好，再把结果贴回笔记。偶尔做一次挺方便。可要是每天都有几场会，能不能在笔记里点一下，就把清单整理好？</p>
+<p>装好支持这个功能的 AI 插件，打开设置，你可能会看到三个要填的地方：</p>
+<blockquote>
+<p>Base URL（接口地址）——把会议记录发到哪里？</p>
+<p>API Key（密钥）——服务商怎么知道你有权调用它的服务？</p>
+<p>Model Name（模型名）——这次让哪个模型来整理？</p>
+</blockquote>
+<p>下面咱们就从这份会议记录讲起，看看 API 是怎么工作的，再一步步找到这三项、填进软件，最后试一试能不能收到回复。</p>
+<h2 data-article-section="" id="section-1">一、API 是什么？它怎么帮你整理会议记录？</h2>
+<p>API 的中文全称是“应用程序编程接口”。简单说，就是一个软件向另一个软件请求服务时，双方约定好的一套规则。比如，发到哪个地址、用什么格式发、结果怎么返回。</p>
+<p>拿刚才的例子来说，你点一下“整理待办”，插件就把选中的会议记录和你的要求发给模型服务。模型整理好清单，插件收到结果，再把它放回笔记里。原来要你来回复制粘贴的那几步，现在由插件代劳了。</p>
+<p>你可以把它想成去餐厅点餐时的服务员：</p>
+<ul>
+<li>你的 AI 智能体或软件（比如 Cherry Studio、Cursor、Dify）是坐在桌子前点餐的客人。</li>
+<li>大模型服务器（比如 OpenAI、Gemini、Claude、DeepSeek 的云端机房）是干活的后厨。</li>
+<li>API 就是那个按统一规则跑腿的服务员：你不用知道后厨灶台怎么摆，只要把需求按菜单格式交给服务员，他就会把做好的结果端回你桌上。</li>
+</ul>
+<p>如果再换个日常比喻，API 也像墙上的电源插座。</p>
+<p>台灯、冰箱、手机充电器都能接进同一个插座取电，不用自己去建发电厂。你的 AI 软件接上 API 后，就能随时调用远端大模型的能力。</p>
+<figure><a aria-label="查看大图：API 工作原理一图看懂" href="../assets/articles/2026-12-20-api-beginners/01.webp"><img alt="API 工作原理一图看懂" decoding="async" height="780" loading="lazy" src="../assets/articles/2026-12-20-api-beginners/01.webp" width="1500"/></a><figcaption>API 工作原理一图看懂</figcaption></figure>
+<p>图 1：你的软件只负责按格式提出需求，真正动脑筋计算的工作都在云端服务器里完成。</p>
+<p>顺手记下这 8 个最常出现的英文词，后面看任何软件设置页都能一秒对上号：</p>
+<figure><a aria-label="查看大图：API 新手必懂 8 个高频词对照表" href="../assets/articles/2026-12-20-api-beginners/02.webp"><img alt="API 新手必懂 8 个高频词对照表" decoding="async" height="938" loading="lazy" src="../assets/articles/2026-12-20-api-beginners/02.webp" width="1500"/></a><figcaption>API 新手必懂 8 个高频词对照表</figcaption></figure>
+<p>图 2：配置 AI 工具时高频出现的 8 个词，先看大白话意思，用多了自然就熟了。</p>
+<h2 data-article-section="" id="section-2">二、去哪拿 API？3 条途径优缺点一次说清</h2>
+<p>想让你的软件连上大模型，手里得先有一把「通行钥匙」（也就是 API Key）。</p>
+<p>目前新手能拿到 API Key 的渠道，基本逃不出这 3 类：</p>
+<figure><a aria-label="查看大图：获取 API 的 3 条途径怎么选" href="../assets/articles/2026-12-20-api-beginners/03.webp"><img alt="获取 API 的 3 条途径怎么选" decoding="async" height="780" loading="lazy" src="../assets/articles/2026-12-20-api-beginners/03.webp" width="1500"/></a><figcaption>获取 API 的 3 条途径怎么选</figcaption></figure>
+<p>图 3：各平台具体单价和免费额度会随时调整，选渠道优先看稳定性、支付方式和隐私要求。</p>
+<p>1. 官方直连平台：比如 OpenAI、Google Gemini（AI Studio）、Anthropic Claude、DeepSeek、通义千问等开放平台。</p>
+<p>好处是新模型上线最快、账单最透明、没有中间商。但海外平台有时需要国际信用卡和合规网络，国内新手起步也可以先从支持直接注册的国内官方平台开始。</p>
+<p>2. 云平台托管：比如阿里云百炼、火山引擎、Azure、AWS。</p>
+<p>适合公司团队、需要开发票报销、或者看重并发稳定性的场景。缺点是后台菜单通常比官方直连更绕一点，找密钥和选模型 ID 时得多看一眼文档。</p>
+<p>3. 第三方聚合 / 中转平台：比如 OpenRouter，以及各类提供 OpenAI 兼容接口的聚合服务。</p>
+<p>最大的优点是省事——充一次钱、拿一个 Key，就能在几十家模型之间随时切换试玩。但要记住两条底线：别一次性充大额，涉及公司机密或个人隐私的文档尽量走官方直连。</p>
+<blockquote>
+<p>安全红线：拿到那串通常以 <code>sk-</code> 开头的 API Key 后，请把它当成你的银行卡密码。不要完整截图发群、不要发到社交平台、也不要上传到公开代码仓库。哪怕只怀疑泄漏了一秒，立刻回后台把它删掉重建。</p>
+</blockquote>
+<h2 data-article-section="" id="section-3">三、「API 兼容性」到底是什么？为什么都在提 OpenAI 兼容？</h2>
+<p>你在 AI 软件教程里，一定见过「支持 OpenAI 兼容格式（OpenAI-compatible）」这句话。</p>
+<p>第一次看到它，很容易误以为：「我得先买个 OpenAI 账号，才能用这个软件吗？」</p>
+<p>完全不用。</p>
+<h3>为什么需要「兼容」？因为各家本来各说各话</h3>
+<p>早期的 AI 公司都按自己的习惯设计接口——这家叫「提问框」，那家叫「输入流」；这家要求把密钥放信封里，那家要求放网址后面。</p>
+<p>如果没有统一标准，做 Cherry Studio、Dify 或 Obsidian 插件的开发者就得给每家公司单独写一套适配代码。每冒出一个新模型，软件就得更新一次，用户也得重新学一套填法。</p>
+<h3>「OpenAI 兼容」到底是什么？就像全行业统一的 Type-C 口</h3>
+<p>因为 OpenAI 的聊天接口最早普及、用的人最多，后来大家干脆约定好：不管后端干活的是哪家模型，都按同一套「标准插口」收发数据。</p>
+<p>具体来说，发出去的 JSON 格式统一放 <code>messages</code>（你的对话记录），收到的结果统一放在 <code>choices</code>（模型的回复内容）里。</p>
+<p>所以「支持 OpenAI 兼容」的意思很简单：你的软件认得这套通用插口，谁愿意按这个格式对接，谁的模型就能直接插进来用。</p>
+<h3>现在最主流的兼容标准，其实是两套「大插口」</h3>
+<p>除了刚才说的 OpenAI 兼容格式，你现在在工具设置页和聚合平台里，还会越来越常看到另一套标准——Anthropic（Claude）兼容接口。可以简单记成行业里的两大通用插座：</p>
+<ul>
+<li>① OpenAI 兼容接口（最普及）：请求路径通常是 <code>/v1/chat/completions</code>，钥匙放在 <code>Authorization: Bearer sk-...</code> 请求头里，用 <code>messages</code> 发问题、<code>choices</code> 收答案。DeepSeek、Gemini 兼容层、通义千问、Kimi，以及 Cherry Studio、Dify 等大多数工具默认认的都是它。</li>
+<li>② Anthropic（Claude）兼容接口（Claude 生态主力）：请求路径通常是 <code>/v1/messages</code>，钥匙放在 <code>x-api-key</code> 请求头里，还会多带一个 <code>anthropic-version</code> 版本头。它是 Claude 和 Claude Code 等编程/智能体工具的原生标准，不少平台（例如 <a href="https://api-docs.deepseek.com/">DeepSeek 官方文档</a>）现在也会同时提供 <code>/anthropic</code> 兼容地址。</li>
+</ul>
+<p>选的时候只记一条：先看你手里的软件要的是哪一种插座，再去服务商后台抄对应的地址——两套格式不能混着填，不然一定报错。</p>
+<h3>换模型时，先核对哪三项？</h3>
+<ul>
+<li>在同一平台换模型，如果当前密钥有权使用新模型，通常可以先试着只改模型名。</li>
+<li>如果连服务商也换了，就要重新核对 <code>Base URL</code>、<code>API Key</code> 和 <code>Model Name</code>。比如把地址换成 <a href="https://api-docs.deepseek.com/">DeepSeek 官方接口</a> <code>https://api.deepseek.com</code>，或者换成 <a href="https://aistudio.google.com/docs/openai">Google Gemini 兼容接口</a> <code>https://generativelanguage.googleapis.com/v1beta/openai/</code>，填上对应平台的密钥和模型名，再发一条消息测试。</li>
+</ul>
+<blockquote>
+<p>提前说句实话：「兼容」保的是基础对话能通，不等于所有特殊功能 100% 一致。</p>
+<p>像深度思考开关（reasoning 参数）、看图识图、工具调用，或者各家新推出的专属接口，在兼容模式下有时会写法不同甚至暂时不支持。这也是为什么不少 AI 软件除了「OpenAI 兼容」，还会单独提供某家平台的「原生（Native）」接入选项——日常聊天、翻译、总结用兼容模式最省事，要用到某家独有新功能时，切回它的原生选项就行。</p>
+</blockquote>
+<h2 data-article-section="" id="section-4">四、网址请求（Request / URL / Endpoint）到底在发生什么？</h2>
+<p>每当你点下发送按钮，你的 AI 软件其实在后台悄悄帮你「寄了一封挂号信」。</p>
+<p>这封信的标准流程只有 4 个动作：</p>
+<ol>
+<li>选寄送方式（Method：<code>POST</code>）：上网看网页一般叫 <code>GET</code>（只看不写）；给 AI 发问题并带一段内容，用的是 <code>POST</code>（把包裹递进去）。</li>
+<li>填收件地址（URL / Endpoint）：就是你要寄给哪台服务器、哪个窗口。</li>
+<li>装信封和信纸（<code>Headers</code> + <code>Body</code>）：<code>Headers</code>（请求头）写在信封外面，专门放你的身份徽章 <code>Authorization: Bearer 你的Key</code>；<code>Body</code>（请求体）写在信纸里面，用一种叫 <code>JSON</code> 的整齐格式写明「我要用哪个模型、我想问什么问题」。</li>
+<li>等对方回信（<code>Response</code>）：大模型服务器核验身份、算完答案后，再打包一份 JSON 回信递回来。你的软件把里面的文字挑出来显示在屏幕上，你就看到了 AI 的回答。</li>
+</ol>
+<p>平时用无代码 AI 软件，这四步全部由软件自动完成，你根本不用手写。</p>
+<h2 data-article-section="" id="section-5">五、<code>/v1</code> 和后面的路径，分别代表什么？</h2>
+<p>很多人最怕看到的，就是官方文档里那条长长的网址。其实把它切成 4 段，每段都很好懂：</p>
+<figure><a aria-label="查看大图：逐段拆解一条 API 请求网址" href="../assets/articles/2026-12-20-api-beginners/04.webp"><img alt="逐段拆解一条 API 请求网址" decoding="async" height="780" loading="lazy" src="../assets/articles/2026-12-20-api-beginners/04.webp" width="1500"/></a><figcaption>逐段拆解一条 API 请求网址</figcaption></figure>
+<p>图 4：以示例域名 example.com 拆解一条完整的聊天请求网址。前 3 段通常是 Base URL，第 4 段是具体功能窗口。</p>
+<p>我们逐段翻译成大白话：</p>
+<ul>
+<li><code>https://</code>（加密通道）：告诉软件走加密路线传数据，别让你的 API Key 在半路上被偷看。</li>
+<li><code>api.example.com</code>（大楼门牌）：决定这封信寄给哪家公司。换成别家服务商，主要换的就是这里。</li>
+<li><code>/v1</code>（版本号 / 楼层）：为什么几乎每家都要写个 <code>/v1</code>？因为 AI 发展太快，厂商将来一定会改规则（比如出 <code>/v2</code>）。把旧规则固定留在 <code>/v1</code>，才能保证官方升级时，你正在跑的旧软件不会突然集体罢工。</li>
+<li><code>/chat/completions</code>（具体办事窗口 / Endpoint）：同一栋大楼里有很多窗口，各管各的事。</li>
+</ul>
+<p>除了最常见的聊天窗口，你在文档里还可能看到另外几个「兄弟窗口」：</p>
+<ul>
+<li><code>/chat/completions</code>：最经典的聊天对话窗口，目前绝大多数兼容软件默认连的都是它。</li>
+<li><code>/models</code>：查询窗口，问服务商「你现在有哪些模型可以用？」软件里的「获取模型列表」按钮点下去，后台就是在请求它。</li>
+<li><code>/embeddings</code>：向量化窗口。做个人知识库（RAG）时，用来把你的文章变成一串数字坐标，方便按意思搜索。</li>
+<li><code>/responses</code>：新一代统一对话窗口。例如 <a href="https://developers.openai.com/api/reference/chat-completions/overview/">OpenAI 官方参考文档</a>目前也在引导新项目了解 Responses 接口，不过大多数第三方兼容软件当下依然以 <code>/chat/completions</code> 为主。</li>
+</ul>
+<h2 data-article-section="" id="section-6">六、打开 AI 软件，地址、密钥和模型名怎么填？</h2>
+<p>打开软件或插件的模型设置，找到添加服务商或自定义模型的入口。不同软件的字段名称可能略有差别，可以对照下图找这三项。</p>
+<figure><a aria-label="查看大图：给 AI 软件填 API，90% 都是这 3 个框" href="../assets/articles/2026-12-20-api-beginners/05.webp"><img alt="给 AI 软件填 API，90% 都是这 3 个框" decoding="async" height="825" loading="lazy" src="../assets/articles/2026-12-20-api-beginners/05.webp" width="1500"/></a><figcaption>给 AI 软件填 API，90% 都是这 3 个框</figcaption></figure>
+<p>图 5：通用配置三件套示意。实际填写时，域名与模型名请直接从你所用服务商的官方文档复制。</p>
+<p>顺便给你看一眼官方文档里最常见的 <code>curl</code> 请求长什么样。你不需要自己敲它，只要能认出这 3 个关键位置，以后看任何英文文档都不会两眼一黑：</p>
+<pre><code># 1. 寄到哪个地址（示例地址，使用前替换成服务商文档里的真实地址）
+# 2. 信封格式：告诉对方我寄的是 JSON
+# 3. 你的身份通行证（示例假密钥，切勿填真实 Key 发给别人）
+# 4. 信纸内容：指定模型 + 你的问题
+curl https://api.example.com/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer sk-xxxxxxxxxxxxxxxxxxxxxxxx" \
+  -d '{
+    "model": "deepseek-chat",
+    "messages": [
+      {"role": "user", "content": "用一句话解释什么是 API"}
+    ]
+  }'
+</code></pre>
+<p>看，拆开以后是不是就那么回事？无代码软件做的全部工作，不过是把你在界面里填的 3 个框，自动套进这段模板里替你发出去。</p>
+<h2 data-article-section="" id="section-7">七、新手填 API 最容易翻车的 3 个坑，怎么救？</h2>
+<p>前两种情况容易导致请求失败，第三种关系到你的密钥和账户余额。</p>
+<h3>坑 1：末尾多填或漏填 <code>/v1</code>，直接报 404</h3>
+<p>这是绝对的头号翻车现场。有的软件要求 Base URL 填到 <code>https://api.example.com/v1</code> 为止；有的软件自己会在后台偷偷拼上 <code>/v1/chat/completions</code>，你要是也写了 <code>/v1</code>，拼出来就成了 <code>/v1/v1/chat/completions</code>，当然找不到门。</p>
+<p>怎么救：看到输入框提示或报错 404 时，先看软件有没有把最终请求地址打印出来。有 <code>/v1</code> 就删掉试试，没有就加上试试，立刻见效。</p>
+<h3>坑 2：以为买了网页版会员，就自带 API 额度</h3>
+<p>很多朋友刚充了 ChatGPT Plus 或 Claude Pro，转身就把账号里的内容往第三方软件里填，结果怎么都用不了。</p>
+<p>怎么救：记住一条行业惯例：网页版/App 月费会员，和开发者 API 按量额度，在绝大多数平台上都是两本分开的账。用第三方软件调 API，要去对应平台的开放后台（Developer / Platform）单独创建 Key 并看余额。</p>
+<h3>坑 3：把 Key 贴进报错截图发群问人，结果被盗刷</h3>
+<p>一旦把带着完整 <code>sk-</code> 字符串的截图发到公开群聊或论坛，几分钟内就可能被人拿去跑任务。</p>
+<p>怎么救：发图或贴报错给别人前，先把密钥打码成 <code>sk-****</code>。如果不小心发漏了，别犹豫，马上进平台后台点击删除/撤销该 Key，再重新生成一个。</p>
+<p>如果还是飘红报错，对照下面这张救场表查一眼 3 位数字状态码：</p>
+<figure><a aria-label="查看大图：填完 API 报错了？4 个常见状态码救场表" href="../assets/articles/2026-12-20-api-beginners/06.webp"><img alt="填完 API 报错了？4 个常见状态码救场表" decoding="async" height="900" loading="lazy" src="../assets/articles/2026-12-20-api-beginners/06.webp" width="1500"/></a><figcaption>填完 API 报错了？4 个常见状态码救场表</figcaption></figure>
+<p>图 6：401 查钥匙、404 查地址、429 查余额与限速、超时查网络和模型拼写。</p>
+<h2 data-article-section="" id="section-8">八、5 分钟上手清单 + 一段可直接复制的排错提示词</h2>
+<p>以支持 OpenAI 兼容接口的软件和服务为例，可以按下面 5 步试一次：</p>
+<ol>
+<li>选一个你能直接注册的平台（新手优先选国内或自己已有账户的官方开放平台）。</li>
+<li>在后台新建一个 API Key，用密码管理器妥善保存（很多平台关闭弹窗后就不再显示完整密钥）。</li>
+<li>去文档抄下 2 个词：准确无误的 Base URL 和想用的 Model Name，别手打，直接复制。</li>
+<li>打开你的 AI 软件设置页，选「OpenAI 兼容」，把这 3 样依次贴进去，留意末尾要不要带 <code>/v1</code>。</li>
+<li>先点「检查连接」发个“你好”，看到正常回复再开始搭建你的知识库或工作流。</li>
+</ol>
+<p>如果哪一步还是卡住了，先删掉或遮住你的真实 Key，然后把下面这段提示词直接发给你手边的 AI 助手：</p>
+<pre><code>我在给一个 AI 软件配置 API，目前连不上，请用大白话帮我排查哪里填错了（不要假设我会写代码）：
+
+- 我使用的软件：[填写软件名，如 Cherry Studio / Dify / Obsidian 插件]
+- 我想接入的平台：[填写平台名，如 DeepSeek / Gemini / 某聚合平台]
+- 我填的 Base URL：[粘贴地址]
+- 我填的 Model Name：[粘贴模型名]
+- 我的 API Key：[这里只写 sk-****，不要贴真实密钥]
+- 软件给出的完整报错：[粘贴报错文字]
+
+请按「最可能的原因 → 具体修改哪一格 → 修改后如何验证」给我 3 步以内的排查建议。
+</code></pre>
+<p>最后，拿一小段虚构的会议记录试试，比如“周五前小林交初稿，下周一小周反馈”。让 AI 按负责人、任务和截止时间列一张清单。能收到回复，说明这次请求通了。再对照原文看一眼，确认它没有把两个人的任务弄反。</p>
+<p>参考文档：<a href="https://api-docs.deepseek.com/">DeepSeek API Docs</a>、<a href="https://aistudio.google.com/docs/openai">Gemini OpenAI 兼容文档</a>、<a href="https://developers.openai.com/api/reference/chat-completions/overview/">OpenAI API Reference</a></p>
+<h2 data-article-section="" id="section-9">往期精选</h2>
+<ul>
+<li><a href="2026-12-18-github-beginners.html">GitHub 零基础纯小白入门指南：从注册到下载软件，手把手教会你</a></li>
+<li><a href="2026-12-18-suno-v6-beginners.html">Suno V6 零基础入门：用一句话写出你的第一首中文歌</a></li>
+<li><a href="2026-12-17-notebooklm-beginners.html">NotebookLM 零基础入门：从上传第一份 PDF 到整理笔记、做测验、生成播客</a></li>
+<li><a href="2026-12-09-notebooklm-comics.html">NotebookLM 新版漫画：核心操作、可控提示词与知识库实战手册</a></li>
+<li><a href="2026-12-05-gaodu-user-guide.html">写完笔记 3 分钟双发公众号 + X 长文 Obsidian 插件「稿渡」实战手册（从安装连接到应用、全套 AI 提示词）</a></li>
+<li><a href="2026-12-05-gaodu-development-notes.html">手搓 Obsidian 插件「稿渡」的完整踩坑复盘！！！</a></li>
+<li><a href="2026-12-08-muse-one-shot-prompt.html">X 平台 16 万播放：我用 Muse 抽卡一两次做出超写实一镜到底，完整提示词全拆解！！！</a></li>
+<li><a href="2026-12-01-iphone-sideloading.html">干货长文 解锁 iPhone 的隐藏玩法：免费安装第三方 APP iPhone 不越狱侧载从安装到续签保姆级教程！！！</a></li>
+<li><a href="https://x.com/i/article/2126952155194261504">如何利用 Cloudflare 免费中转优化廉价 VPS 线路，实现固定 IP 出口的保姆级教程</a></li>
+</ul>
+
+        </div>
+        <footer class="article-end"><p>写于 2026-12-20 · 诺诺</p><div><a href="../index.html#writings">← 返回随笔</a><a href="../archive.html">浏览归档 →</a></div></footer>
+      </div>
+    </div>
+  </article>
+</main>
+<button class="article-top" type="button" data-back-top aria-label="回到文章顶部">↑</button>
+<script src="../article.js"></script>
+</body>
+</html>

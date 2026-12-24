@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从本地网页到自定义域名，图解 Cloudflare Pages 上线流程，附四段 Codex 部署与排错提示词。">
+  <meta name="theme-color" content="#ffffff">
+  <title>买了域名，怎么用 Cloudflare Pages 把网站上线？ · NUO NOTES</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20x='3'%20y='3'%20width='26'%20height='26'%20fill='white'%20stroke='%232457d6'/%3E%3Ctext%20x='8'%20y='24'%20font-size='22'%20font-family='serif'%20fill='%232457d6'%3EN%3C/text%3E%3C/svg%3E">
+  <script>(function(){var t=localStorage.getItem('nuo-demo-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=LXGW+WenKai:wght@400;700&amp;family=Noto+Serif+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="../article.css">
+  <link rel="stylesheet" href="../reading-refinement.css">
+  <link rel="stylesheet" href="../article-content.css">
+
+  <link rel="alternate" type="application/rss+xml" title="诺诺的小博客空间" href="../feed.xml">
+  <link rel="canonical" href="https://nuodve.xyz/posts/2026-12-21-cloudflare-pages-codex.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="买了域名，怎么用 Cloudflare Pages 把网站上线？">
+  <meta property="og:description" content="从本地网页到自定义域名，图解 Cloudflare Pages 上线流程，附四段 Codex 部署与排错提示词。">
+  <meta property="og:url" content="https://nuodve.xyz/posts/2026-12-21-cloudflare-pages-codex.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="https://nuodve.xyz/assets/articles/2026-12-21-cloudflare-pages-codex/cover.webp">
+  <meta property="og:image:width" content="2000">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="Cloudflare 网站上线">
+  <meta property="article:published_time" content="2026-12-21">
+</head>
+<body class="article-page">
+  <a class="skip-link" href="#article-body">跳到正文</a>
+  <div class="article-progress" aria-hidden="true"><span></span></div>
+  <header class="site-header article-header" data-header>
+    <a class="brand" href="../index.html" aria-label="返回 NUO NOTES 首页"><span class="brand-mark">N</span><span><strong>诺诺的小博客空间</strong><small>NUO NOTES</small></span></a>
+    <nav class="desktop-nav" aria-label="文章导航"><a class="is-active" href="../index.html#writings">随笔</a><a href="../index.html#projects">作品</a><a href="../archive.html">归档</a><a href="../ai-resources.html">资源库</a><a href="../about.html">关于</a></nav>
+    <div class="header-actions"><button class="icon-button" type="button" data-theme-toggle aria-label="切换深浅主题"><svg class="sun" viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg><svg class="moon" viewbox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.3 8.3 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"></path></svg></button><a class="article-close" href="../index.html#writings" aria-label="返回随笔列表">返回 <span>↙</span></a></div>
+  </header>
+<main>
+  <article>
+    <header class="article-hero migrated-hero article-hero--text">
+      <div class="article-hero__grid"><div class="article-hero__copy">
+        <a class="article-back" href="../archive.html">← 返回文章归档</a>
+        <p class="article-kicker">建站教程</p>
+        <h1>买了域名，怎么用 Cloudflare Pages 把网站上线？</h1>
+        <p class="article-deck">从本地网页到自定义域名，图解 Cloudflare Pages 上线流程，附四段 Codex 部署与排错提示词。</p>
+        <div class="article-meta"><time datetime="2026-12-21">2026-12-21</time></div>
+        <div class="article-tags"><span>Cloudflare</span><span>Pages</span><span>Codex</span></div>
+      </div></div>
+    </header>
+    <div class="article-layout">
+      <aside class="article-toc" aria-label="页面目录"><p>目录</p><nav><a href="#section-1" data-toc>一、朋友点开网址，怎么就看到了你的主页？</a><a href="#section-2" data-toc>二、先让主页上线，再绑定自己的域名</a><a href="#section-3" data-toc>三、网站打不开，先看哪个网址出了问题</a><a href="#section-4" data-toc>四、用 Codex 检查项目、部署和排错</a><a href="#section-5" data-toc>五、发链接前，最后检查这 5 项</a></nav></aside>
+      <div class="article-prose migrated-prose" id="article-body">
+        <div class="migrated-content">
+<figure><img src="../assets/articles/2026-12-21-cloudflare-pages-codex/cover.webp" alt="Cloudflare 网站上线" width="2000" height="800" fetchpriority="high" decoding="async"></figure>
+
+<p>你在电脑上做了一个个人主页，双击 <code>index.html</code>，照片和作品都能看到。可你刚买的域名，怎么才能打开这个页面？</p>
+<p>先看一眼浏览器的地址栏。如果开头是 <code>file://</code>，说明浏览器读的是你电脑里的文件。你在注册商那里买了域名，电脑里的网页并不会跟着上传。</p>
+<p>这篇就带你把这个主页发到网上。我们用 Cloudflare Pages 存放网页文件，先拿到一个能发给朋友的默认网址，再把自己的域名绑上去。整个过程不用另买服务器。</p>
+<p>如果你已经上传了网页，域名却打不开，可以直接看第三节。第四节还有 4 段给 Codex 的提示词，帮你检查项目、部署、排错和准备回滚。</p>
+<h2 data-article-section="" id="section-1">一、朋友点开网址，怎么就看到了你的主页？</h2>
+<p>假设你已经把网站配好了，发给朋友的链接是 <code>https://example.com</code>。这里的 <code>example.com</code> 是域名，开头的 <code>https://</code> 表示浏览器会通过加密连接访问网站。</p>
+<figure><a aria-label="查看大图：域名、服务器、DNS、IP、HTTPS 大白话对照表" href="../assets/articles/2026-12-21-cloudflare-pages-codex/01.webp"><img alt="域名、服务器、DNS、IP、HTTPS 大白话对照表" decoding="async" height="614" loading="lazy" src="../assets/articles/2026-12-21-cloudflare-pages-codex/01.webp" width="1256"/></a><figcaption>域名、服务器、DNS、IP、HTTPS 大白话对照表</figcaption></figure>
+<p>把图里的几个词连起来，跟着朋友点开链接的过程走一遍：</p>
+<ol>
+<li>朋友点开链接，浏览器从网址里读出域名 <code>example.com</code>。</li>
+<li>如果没有可用的缓存，浏览器会通过 DNS 查询这个域名对应的 IP 地址，找到要连接的服务器。</li>
+<li>浏览器与服务器建立安全连接，核对证书是否有效、是否适用于这个域名。</li>
+<li>浏览器请求首页，收到网页内容后，再按页面里的引用加载图片和样式。朋友就能看到你的照片和作品了。</li>
+</ol>
+<figure><a aria-label="查看大图：输入网址到打开网页，中间经历了 4 步流程图" href="../assets/articles/2026-12-21-cloudflare-pages-codex/02.webp"><img alt="输入网址到打开网页，中间经历了 4 步流程图" decoding="async" height="540" loading="lazy" src="../assets/articles/2026-12-21-cloudflare-pages-codex/02.webp" width="1280"/></a><figcaption>输入网址到打开网页，中间经历了 4 步流程图</figcaption></figure>
+<h2 data-article-section="" id="section-2">二、先让主页上线，再绑定自己的域名</h2>
+<p>接下来就动手做。准备好网页文件，前两步就能拿到一个以 <code>pages.dev</code> 结尾的网址。还没买域名的朋友，做到这里也能把主页分享出去。</p>
+<h3>第 1 步：准备好要上传的文件</h3>
+<p>建一个文件夹，把首页 <code>index.html</code> 和它用到的图片、样式、脚本放进去，保留原来的目录结构。打开这个文件夹就应该能看到 <code>index.html</code>。如果还得再点进一层，上传时就选里面那一层。</p>
+<p>如果你用的是 Vite 这类需要构建的工具，先按项目说明构建，再上传生成的静态文件夹（常见名称是 <code>dist</code>）。不要把整个开发目录、密钥或私人文件一起上传。需要后端服务的项目，先确认能否导出纯静态版本。</p>
+<h3>第 2 步：上传到 Pages，先用默认网址验收</h3>
+<p>打开 <a href="https://dash.cloudflare.com/">Cloudflare 控制台</a>，注册或登录账号。下面这张图里，先找 Workers &amp; Pages，稍后绑域名时才会用到域名管理。</p>
+<figure><a aria-label="查看大图：Cloudflare 控制台主页与核心菜单位置" href="../assets/articles/2026-12-21-cloudflare-pages-codex/03.webp"><img alt="Cloudflare 控制台主页与核心菜单位置" decoding="async" height="763" loading="lazy" src="../assets/articles/2026-12-21-cloudflare-pages-codex/03.webp" width="1200"/></a><figcaption>Cloudflare 控制台主页与核心菜单位置</figcaption></figure>
+<ol>
+<li>进入 Workers &amp; Pages，点 Create application，在 Pages 区域选 Get started，再点 Drag and drop your files（拖放文件）。</li>
+<li>给项目起个名字，把第 1 步准备好的文件夹拖进去，点击 Deploy site。</li>
+<li>部署成功后，打开控制台给出的正式网址，例如 <code>my-homepage.pages.dev</code>。检查首页、图片和链接，再把网址发给朋友试试。</li>
+</ol>
+<p>如果首页报 404，先检查上传目录最外层有没有 <code>index.html</code>。等默认网址能打开了，再去绑域名，排错会简单得多。</p>
+<blockquote>
+<p>想让网站跟着 GitHub 仓库自动更新？创建项目时就选 Git 集成。已经用直接上传方式创建的项目，后来想改用 Git 自动部署，需要另建项目。详见 <a href="https://developers.cloudflare.com/pages/get-started/direct-upload/">Pages 直接上传说明</a>。</p>
+</blockquote>
+<h3>第 3 步：决定要用哪个网址</h3>
+<p>假设你买了 <code>example.com</code>。先选好想让朋友访问的地址，这决定了要不要更换整个域名的 DNS 服务商。</p>
+<ul>
+<li>用 <code>example.com</code>（根域名）：在创建 Pages 项目的同一个 Cloudflare 账号里添加这个域名。已经显示 Active 的，直接去第 4 步。</li>
+<li>只用 <code>www.example.com</code> 或 <code>blog.example.com</code>（子域名）：可以保留原来的 DNS 服务商，直接去第 4 步。原来的网站还要继续用时，可以先拿一个空闲的子域名试。</li>
+</ul>
+<p>如果要把根域名接入 Cloudflare，回到控制台的域名管理页，添加 <code>example.com</code>，按需选择计划。个人静态主页可以先选 Free。</p>
+<figure><a aria-label="查看大图：Cloudflare 免费计划选项与左侧菜单" href="../assets/articles/2026-12-21-cloudflare-pages-codex/04.webp"><img alt="Cloudflare 免费计划选项与左侧菜单" decoding="async" height="658" loading="lazy" src="../assets/articles/2026-12-21-cloudflare-pages-codex/04.webp" width="1200"/></a><figcaption>Cloudflare 免费计划选项与左侧菜单</figcaption></figure>
+<p>Cloudflare 会分配两条域名服务器地址（Nameservers，简称 NS）。先记下来，切换前做两件事：</p>
+<ol>
+<li>在原 DNS 后台导出或保存记录，对照 Cloudflare 扫描出的结果补齐遗漏项。特别留意原网站、子域名和邮箱用到的记录。旧站还在用的记录先保留。</li>
+<li>在注册商后台检查 DNSSEC。若已开启，按<a href="https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/">官方迁移步骤</a>先关闭旧的 DNSSEC，等旧 DS 记录失效再换 NS。没开启就跳过。</li>
+</ol>
+<p>回到买域名的平台，在 Nameservers 设置里把旧地址替换成 Cloudflare 分配的两条。等域名状态变为 Active，检查原网站和邮箱能否正常使用。如果之前关过 DNSSEC，按 Cloudflare 的指引重新启用并验证。</p>
+<h3>第 4 步：在 Pages 里绑定自定义域名</h3>
+<p>打开刚才的 Pages 项目，进入 <a href="https://developers.cloudflare.com/pages/configuration/custom-domains/">Custom domains（自定义域名）</a>，点 Set up a custom domain，填入第 3 步选好的完整域名。</p>
+<ul>
+<li>DNS 已由同一账号下的 Cloudflare 管理时，按提示确认自动创建的记录。如果提示已有同名记录，先确认它指向哪个网站，准备好切换后再替换。</li>
+<li>子域名仍由其他 DNS 服务商管理时，先在 Pages 添加这个子域名，再到原 DNS 后台创建 CNAME。例如绑定 <code>blog.example.com</code>，主机名通常填 <code>blog</code>，目标填项目实际的 <code>my-homepage.pages.dev</code>，不带 <code>https://</code> 或路径。</li>
+</ul>
+<p>别跳过 Pages 里的绑定步骤。只加 CNAME，Pages 可能还不知道该把这个域名交给哪个项目，访问时会报 522。</p>
+<p>如果希望根域名和 <code>www</code> 都能打开，要分别添加，或者把其中一个重定向到另一个。只用一个地址就只配置一个。</p>
+<h3>第 5 步：从访客的角度打开网站</h3>
+<p>等 Pages 项目里的自定义域名显示 Active，打开完整的 HTTPS 地址，看看是否出现证书警告，页面是不是刚发布的版本。再用手机流量访问一次，点开图片和站内链接。</p>
+<p>用 Pages 托管这个静态主页，到这里就完成了。无需另外给它填服务器 IP，也不用为了让 Pages 支持 HTTPS 去修改全站的 SSL/TLS 模式。</p>
+<h3>补充：什么时候才需要手动填 DNS 记录？</h3>
+<p>下面两张图方便你看懂 DNS 后台。用自己的服务器、接入邮箱或验证域名时，再对照相应的记录类型。</p>
+<figure><a aria-label="查看大图：Cloudflare DNS 记录管理页与代理开关" href="../assets/articles/2026-12-21-cloudflare-pages-codex/05.webp"><img alt="Cloudflare DNS 记录管理页与代理开关" decoding="async" height="729" loading="lazy" src="../assets/articles/2026-12-21-cloudflare-pages-codex/05.webp" width="1200"/></a><figcaption>Cloudflare DNS 记录管理页与代理开关</figcaption></figure>
+<p>DNS → Records 管理页：核心字段、橙色小云朵代理开关与 SSL/TLS 栏</p>
+<figure><a aria-label="查看大图：新手配 DNS 最常见的 4 种记录速查表" href="../assets/articles/2026-12-21-cloudflare-pages-codex/06.webp"><img alt="新手配 DNS 最常见的 4 种记录速查表" decoding="async" height="560" loading="lazy" src="../assets/articles/2026-12-21-cloudflare-pages-codex/06.webp" width="1256"/></a><figcaption>新手配 DNS 最常见的 4 种记录速查表</figcaption></figure>
+<p>4 种最常见 DNS 记录速查表</p>
+<p>以下是格式示例，具体值由服务商提供。已经绑到 Pages 的主机名不要再照着场景 A 添加记录。</p>
+<pre><code>场景 A（网站已部署到自有服务器）：
+  类型 A      | 主机记录 @    | 记录值 203.0.113.10          | TTL 自动
+  类型 CNAME  | 主机记录 www  | 记录值 example.com         | TTL 自动
+
+场景 B（绑自定义域名邮箱）：
+  类型 MX     | 主机记录 @    | 记录值 邮件服务器主机名（优先级另填）
+  类型 TXT    | 主机记录 @    | 记录值 v=spf1 include:服务商域名 ~all
+
+场景 C（第三方平台归属验证）：
+  类型 TXT    | 主机记录按平台要求填写 | 记录值 平台提供的验证字符串
+</code></pre>
+<p>图中的橙色云朵表示开启了 Cloudflare 代理，灰色表示仅做 DNS 解析。这个开关只适用于可代理的 A、AAAA 和 CNAME 记录。MX 和 TXT 记录不用选。</p>
+<p>如果你自己维护服务器并开启了 Cloudflare 代理，还要检查 Cloudflare 到源站这一段连接。源站已支持 HTTPS、证书有效且域名匹配时，可以使用 <a href="https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full-strict/">Full（strict）</a>。</p>
+<figure><a aria-label="查看大图：拆解一条完整网址与三个后台角色分工" href="../assets/articles/2026-12-21-cloudflare-pages-codex/07.webp"><img alt="拆解一条完整网址与三个后台角色分工" decoding="async" height="640" loading="lazy" src="../assets/articles/2026-12-21-cloudflare-pages-codex/07.webp" width="1280"/></a><figcaption>拆解一条完整网址与三个后台角色分工</figcaption></figure>
+<p>域名注册商、DNS 解析商、服务器三者的分工边界</p>
+<h2 data-article-section="" id="section-3">三、网站打不开，先看哪个网址出了问题</h2>
+<p>先用 Pages 项目的正式网址和自定义域名分别打开同一个页面。如果你已经把默认网址重定向到自己的域名，这两个结果就不能独立比较了，可以改看部署记录和跳转路径。</p>
+<ul>
+<li>两边都打不开：先看生产部署是否成功。首页报 404 就查上传目录，只有图片丢失就查文件路径和大小写。</li>
+<li>默认网址能开，自定义域名打不开：先查 Pages 里有没有绑定这个完整域名，再看 DNS 和证书状态。</li>
+<li>两边都能开，内容不一样：先核对打开的是正式版本还是预览版本，再查重定向和缓存。</li>
+</ul>
+<figure><a aria-label="查看大图：网站打不开的 3 个常见排查方向" href="../assets/articles/2026-12-21-cloudflare-pages-codex/08.webp"><img alt="网站打不开的 3 个常见排查方向" decoding="async" height="510" loading="lazy" src="../assets/articles/2026-12-21-cloudflare-pages-codex/08.webp" width="1256"/></a><figcaption>网站打不开的 3 个常见排查方向</figcaption></figure>
+<p>图里列的是排查起点。看到错误码后，还要结合下面的情况判断。</p>
+<ul>
+<li>NXDOMAIN：先检查域名拼写、注册状态、Nameservers 和对应的 DNS 记录。</li>
+<li>502 / 503 / 504：先看部署状态和服务日志。如果用的是自己的服务器，再检查源站能否访问、有没有超时。</li>
+<li>ERR_TOO_MANY_REDIRECTS：检查网站和 Cloudflare 的跳转规则，看看是不是在两个地址之间反复跳转。</li>
+<li>不同网络查到的地址不一样：先确认是否开启代理。开着橙色云朵时，查到的通常是 Cloudflare 的地址。刚修改过记录，也要考虑旧缓存的影响。</li>
+<li>SERVFAIL：如果刚换过 NS，先检查注册商处是否还留着旧的 DNSSEC 签名信息（DS 记录）。</li>
+<li>证书迟迟没有生效：确认域名已正确绑定。如果设置过 CAA 记录，再检查是否限制了证书签发。</li>
+</ul>
+<h2 data-article-section="" id="section-4">四、用 Codex 检查项目、部署和排错</h2>
+<p>已经在控制台上传成功了，就不用再部署一次。想让 Codex 帮你查问题，直接用第 3 段。需要重新发版时，再看前两段。</p>
+<h3>哪些操作需要登录？</h3>
+<p>查公开 DNS、测试网页和查看证书通常不需要登录 Cloudflare。要让 Codex 读取账号内的部署记录或上传文件，才需要相应权限。</p>
+<p>本地部署可以运行 <code>npx wrangler login</code>，在浏览器里亲自确认授权。自动化环境可按<a href="https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/">官方说明</a>给目标账号创建仅含 Pages 编辑权限的令牌。用环境变量或密钥管理器保存，不要把令牌或 Global API Key 放进提示词。</p>
+<h3>4 段直接能复制发给 Codex 的中文提示词</h3>
+<p>提示词 1：检查本地网页项目，准备 Cloudflare Pages 部署</p>
+<pre><code>请先只读检查当前目录，判断这个项目能否直接部署为静态网页。
+1. 如果需要构建，指出构建命令和输出目录。如果必须依赖服务器运行，说明原因，不要直接上传源码。
+2. 检查首页 index.html 所在层级、图片路径、文件名大小写和 localhost 引用。
+3. 检查上传目录是否混入私密文件，只报文件名，不显示密钥内容。列出需要修复的地方。
+</code></pre>
+<p>提示词 2：用 Wrangler 发布到指定的 Pages 项目</p>
+<pre><code>我要发布的 Pages 项目是【项目名】，目标账号是【账号名称】，正式域名是【域名，没有就写无】。
+1. 检查 Node.js、Wrangler 及登录状态。未登录时引导我执行 npx wrangler login，不要索要密钥。
+2. 核对目标账号、项目、生产分支及构建输出目录。如果是首次创建，先确认项目名和生产分支。如果项目已通过 Git 自动部署，先说明现有发布方式，避免重复部署。
+3. 列出准备上传的目录和目标环境，等我确认后再用 npx wrangler pages deploy 发布，明确指定项目和生产分支。
+4. 返回本次部署链接和项目正式网址，分别检查首页与一个静态资源。不要改 DNS；若有自定义域名，说明还需核对哪些绑定。
+</code></pre>
+<p>提示词 3：只读排查网站打不开的原因</p>
+<pre><code>自定义域名是【完整域名】，Pages 正式网址是【项目的 pages.dev 网址】，现象是【具体报错】。
+1. 只读检查，不改线上配置。查询根域名的 NS，再查实际访问的主机名的 A、AAAA、CNAME，比较本机和公共 DNS 的结果。注意代理和 CNAME 扁平化可能让查询只返回 IP。
+2. 分别测试两个网址，记录状态码、跳转链、证书错误和实际返回的页面。若默认网址重定向到自定义域名，请说明两者不能独立对照。
+3. 把已确认的事实、可能原因和下一步验证分开写。如果需要后台信息，告诉我应查看哪个页面，不要猜测账号内的配置。
+</code></pre>
+<p>提示词 4：按改动类型准备回滚方案</p>
+<pre><code>网站在【改动内容和时间】之后出现【具体异常】。请暂停写入，只制定恢复方案。
+1. 核对当前生产部署和最近一次确认正常的生产部署。如果是代码问题，找出仍可回滚的成功生产版本，不要选预览版本。
+2. 如果改过 DNS、域名绑定或重定向，请对照改动前的备份分别列出恢复步骤。没有备份时标明缺少的证据，不要猜原值。
+3. 说明每一步会影响哪些网址，以及恢复后如何验证首页、静态资源和 HTTPS。未经确认不要执行回滚。
+</code></pre>
+<p><a href="https://developers.cloudflare.com/pages/configuration/rollbacks/">Pages 版本回滚</a>只切换生产部署。要恢复网页，可以在 Deployments 里找到之前正常、仍保留的生产版本，打开右侧菜单选择 Rollback to this deployment。域名解析和跳转规则要另行恢复。</p>
+<h2 data-article-section="" id="section-5">五、发链接前，最后检查这 5 项</h2>
+<ol>
+<li>Pages 正式网址能打开，显示的是准备发布的版本。</li>
+<li>打算分享的自定义域名已经激活，浏览器没有证书警告。</li>
+<li>如果同时使用根域名和 <code>www</code>，两个入口都能到达预期页面，没有循环跳转。</li>
+<li>用手机流量打开网页，图片、样式和站内链接都正常。</li>
+<li>如果迁移了整个域名，确认原来的邮箱能收发邮件，其他在用的子域名也正常。</li>
+</ol>
+<p>参考教程：<a href="https://www.youtube.com/watch?v=3lUTz8fBTHc">Zhen出海攻略</a> · <a href="https://www.youtube.com/watch?v=IseqpI9wC8s">Ai Tech Arivu</a> · <a href="https://www.youtube.com/watch?v=XKeE_fGd1bU">Techmanship</a> · <a href="https://www.youtube.com/watch?v=mpQZVYPuDGU">PowerCert</a></p>
+<p>如果你也在给 AI 工具填接口地址，可以接着看同系列的<a href="2026-12-20-api-beginners.html">《API 零基础入门：给 AI 软件接上大模型，地址、密钥和模型名怎么填？》</a>。</p>
+
+        </div>
+        <footer class="article-end"><p>写于 2026-12-21 · 诺诺</p><div><a href="../index.html#writings">← 返回随笔</a><a href="../archive.html">浏览归档 →</a></div></footer>
+      </div>
+    </div>
+  </article>
+</main>
+<button class="article-top" type="button" data-back-top aria-label="回到文章顶部">↑</button>
+<script src="../article.js"></script>
+</body>
+</html>

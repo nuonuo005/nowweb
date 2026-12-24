@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用一份 PDF 跟做 NotebookLM，从建立笔记本到核对引用、做测验和制作音频概览。">
+  <meta name="theme-color" content="#ffffff">
+  <title>NotebookLM 零基础入门：从上传第一份 PDF 到整理笔记、做测验、生成播客 · NUO NOTES</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20x='3'%20y='3'%20width='26'%20height='26'%20fill='white'%20stroke='%232457d6'/%3E%3Ctext%20x='8'%20y='24'%20font-size='22'%20font-family='serif'%20fill='%232457d6'%3EN%3C/text%3E%3C/svg%3E">
+  <script>(function(){var t=localStorage.getItem('nuo-demo-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=LXGW+WenKai:wght@400;700&amp;family=Noto+Serif+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="../article.css">
+  <link rel="stylesheet" href="../reading-refinement.css">
+  <link rel="stylesheet" href="../article-content.css">
+
+  <link rel="alternate" type="application/rss+xml" title="诺诺的小博客空间" href="../feed.xml">
+  <link rel="canonical" href="https://nuodve.xyz/posts/2026-12-17-notebooklm-beginners.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="NotebookLM 零基础入门：从上传第一份 PDF 到整理笔记、做测验、生成播客">
+  <meta property="og:description" content="用一份 PDF 跟做 NotebookLM，从建立笔记本到核对引用、做测验和制作音频概览。">
+  <meta property="og:url" content="https://nuodve.xyz/posts/2026-12-17-notebooklm-beginners.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="https://nuodve.xyz/assets/articles/2026-12-17-notebooklm-beginners/cover.webp">
+  <meta property="og:image:width" content="2000">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="NotebookLM 零基础入门">
+  <meta property="article:published_time" content="2026-12-17">
+</head>
+<body class="article-page">
+  <a class="skip-link" href="#article-body">跳到正文</a>
+  <div class="article-progress" aria-hidden="true"><span></span></div>
+  <header class="site-header article-header" data-header>
+    <a class="brand" href="../index.html" aria-label="返回 NUO NOTES 首页"><span class="brand-mark">N</span><span><strong>诺诺的小博客空间</strong><small>NUO NOTES</small></span></a>
+    <nav class="desktop-nav" aria-label="文章导航"><a class="is-active" href="../index.html#writings">随笔</a><a href="../index.html#projects">作品</a><a href="../archive.html">归档</a><a href="../ai-resources.html">资源库</a><a href="../about.html">关于</a></nav>
+    <div class="header-actions"><button class="icon-button" type="button" data-theme-toggle aria-label="切换深浅主题"><svg class="sun" viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg><svg class="moon" viewbox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.3 8.3 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"></path></svg></button><a class="article-close" href="../index.html#writings" aria-label="返回随笔列表">返回 <span>↙</span></a></div>
+  </header>
+<main>
+  <article>
+    <header class="article-hero migrated-hero article-hero--text">
+      <div class="article-hero__grid"><div class="article-hero__copy">
+        <a class="article-back" href="../archive.html">← 返回文章归档</a>
+        <p class="article-kicker">AI 教程</p>
+        <h1>NotebookLM 零基础入门：从上传第一份 PDF 到整理笔记、做测验、生成播客</h1>
+        <p class="article-deck">用一份 PDF 跟做 NotebookLM，从建立笔记本到核对引用、做测验和制作音频概览。</p>
+        <div class="article-meta"><time datetime="2026-12-17">2026-12-17</time></div>
+        <div class="article-tags"><span>NotebookLM</span><span>PDF</span><span>学习</span></div>
+      </div></div>
+    </header>
+    <div class="article-layout">
+      <aside class="article-toc" aria-label="页面目录"><p>目录</p><nav><a href="#section-1" data-toc>免费版够不够用？看这张表</a><a href="#section-2" data-toc>第 1 步：新建笔记本，上传第一份资料</a><a href="#section-3" data-toc>第 2 步：选定章节，提问并核对原文</a><a href="#section-4" data-toc>第 3 步：保存笔记，生成思维导图和测验</a><a href="#section-5" data-toc>第 4 步：把资料做成播客，选择你想听的内容</a><a href="#section-6" data-toc>进阶练习：让 NotebookLM 按考纲出题</a><a href="#section-7" data-toc>6 段核心指令 + 2 段新播客指令</a><a href="#section-8" data-toc>用之前记住这 4 句大实话</a></nav></aside>
+      <div class="article-prose migrated-prose" id="article-body">
+        <div class="migrated-content">
+<figure><img src="../assets/articles/2026-12-17-notebooklm-beginners/cover.webp" alt="NotebookLM 零基础入门" width="2000" height="800" fetchpriority="high" decoding="async"></figure>
+
+<p>NotebookLM 是 Google 推出的一款 AI 笔记工具。你把课件或报告放进去，就能直接问它：“这份资料主要讲了什么？”看完回答，还可以点一下旁边的小数字，回到原文核对。</p>
+<p>第一次用 NotebookLM，可以先挑一份你正好要读的资料，跟着这篇教程做一遍。</p>
+<p>我们就拿一份 38 页的 PDF 来试试。先建一个笔记本，把文件传进去，问几个你最关心的问题。找到有用的回答，就把它存成笔记。想知道自己读懂了多少，可以让它出几道题。路上不方便看屏幕，还能把这份资料做成播客，戴上耳机听。</p>
+<blockquote>
+<p>跟着这篇教程，你会学到</p>
+<ol>
+<li>
+<p>怎么上传资料、挑选章节，让 NotebookLM 围绕你选的内容回答问题。</p>
+</li>
+<li>
+<p>怎么回到原文核对答案，把重点整理成笔记和思维导图。</p>
+</li>
+<li>
+<p>怎么指定测验的范围和难度，选出你想听的播客话题。</p>
+</li>
+</ol>
+</blockquote>
+<p>文末还附了 8 段可以直接复制的中文指令，其中 2 段专门用来定制播客。</p>
+<p>原文来源：Click Less（2026-12-15）· <a href="https://www.youtube.com/watch?v=XFqIljX2RJI">《NotebookLM (Gemini Notebook) Tutorial for Students: Free, Step by Step》</a></p>
+<h2 data-article-section="" id="section-1">免费版够不够用？看这张表</h2>
+<p>以前你是不是也怕：看半天教程，点进去发现不充会员啥也干不了？</p>
+<p>放心，学生复习、读论文、整理工作文档，免费的个人 Google 账号已经够用到飞起。付费版主要是给资料堆成山的人加容量。</p>
+<figure><a aria-label="查看大图：Gemini Notebook 免费版 vs 付费版对照表" href="../assets/articles/2026-12-17-notebooklm-beginners/01.webp"><img alt="Gemini Notebook 免费版 vs 付费版对照表" decoding="async" height="719" loading="lazy" src="../assets/articles/2026-12-17-notebooklm-beginners/01.webp" width="1600"/></a><figcaption>Gemini Notebook 免费版 vs 付费版对照表</figcaption></figure>
+<p>Gemini Notebook（原 NotebookLM）免费版与付费版核心额度对比。</p>
+<blockquote>
+<p>美国高校学生别错过：12 月 31 日截止</p>
+<p>美国在读大学生可免费领 1 年专业版（AI Pro，4 倍额度），截止到 2026 年 12 月 31 日。领的时候要绑卡，一年后按 $19.99/月 自动续费，领完立刻定个手机闹钟提前取消。</p>
+</blockquote>
+<h2 data-article-section="" id="section-2">第 1 步：新建笔记本，上传第一份资料</h2>
+<p>以前你是不是也这样：点开一个满屏英文的新工具，根本不知道第一下该点哪？</p>
+<p>别慌，屏幕上就左、中、右三块，把它当成一张干干净净的书桌就行：</p>
+<figure><a aria-label="查看大图：NotebookLM / Gemini Notebook 三栏界面截图（红框标注 1/2/3）" href="../assets/articles/2026-12-17-notebooklm-beginners/02.webp"><img alt="NotebookLM / Gemini Notebook 三栏界面截图（红框标注 1/2/3）" decoding="async" height="806" loading="lazy" src="../assets/articles/2026-12-17-notebooklm-beginners/02.webp" width="1902"/></a><figcaption>NotebookLM / Gemini Notebook 三栏界面截图（红框标注 1/2/3）</figcaption></figure>
+<p>看红框标记：① 左栏「书架」（Sources）负责上传资料和打勾挑章节；② 中栏「聊天窗」（Chat）回答带灰色小数字，点一下跳回原书；③ 右栏「工具箱」（Studio）一键做播客、学习指南和导图。</p>
+<ul>
+<li>你要做什么：建一个笔记本，把要看的资料放进去。</li>
+<li>鼠标点哪：打开 <code>notebooklm.google</code> 登录 → 点「新建笔记本」→ 选上传电脑文件、贴网页链接或 YouTube 视频链接。</li>
+<li>你会看到：左边「书架」列出了刚传的文件名，中间「聊天窗」很快吐出一段整本书的简介。</li>
+<li>为什么这么做：一门课建一个本子，别一场考试建一个。每周新课件继续往里塞，凑够 5 份以上它会自动帮你分类，一学期也不乱。</li>
+</ul>
+<blockquote>
+<p>新手小贴士：手机上看到好文章怎么存？</p>
+<p>装好 Gemini Notebook 手机版后，刷到好网页或 PDF 直接点手机自带的「分享」按钮，选 Gemini Notebook，不用开电脑就存进去了。</p>
+</blockquote>
+<p>导入资料时，顺手避开这两个最常见的坑：</p>
+<ul>
+<li>PDF 传不上去：有些教材 PDF 加了“禁止复制”的锁，传上去直接报错。换一份没加锁的，或者手动复制那几页文字，选「粘贴文字」放进去。</li>
+<li>只认文字不认图：YouTube 链接只读字幕（必须公开且带字幕）；网页链接只抓文字不抓图片。遇到关键表格，自己敲几行字补进去。</li>
+</ul>
+<figure><a aria-label="查看大图：Gemini Notebook 零基础 5 步学习闭环示意图" href="../assets/articles/2026-12-17-notebooklm-beginners/03.webp"><img alt="Gemini Notebook 零基础 5 步学习闭环示意图" decoding="async" height="788" loading="lazy" src="../assets/articles/2026-12-17-notebooklm-beginners/03.webp" width="1400"/></a><figcaption>Gemini Notebook 零基础 5 步学习闭环示意图</figcaption></figure>
+<p>顺着这 5 步走一遍就彻底入门了：放资料 → 查原话 → 存笔记画导图 → 定难度做题 → 坐车听播客。</p>
+<h2 data-article-section="" id="section-3">第 2 步：选定章节，提问并核对原文</h2>
+<p>以前你是不是也这样：让 AI 总结完长文章，自己还是像没看过一样心里发虚？</p>
+<p>刚传完资料，别看完自动摘要就关网页。真正拉开差距的，是这三个顺手就能做的小动作：</p>
+<ol>
+<li>点数字查原话：回答里每句话后面都有灰色小数字（比如 <code>1</code> <code>2</code>）。鼠标放上去看摘要，点一下直接跳回课本那一页高亮给你看。两秒钟就能抓包它有没有说错。</li>
+<li>打勾挑章节：左边「书架」每个文件前都有小方框。勾谁它就只看谁——就像跟家教说：“今天只看第 3 章，别翻别的书。”小测只考某一讲时特别防串台。</li>
+<li>切成私人家教：在「对话设置」（英文叫 <code>Configure chat</code>）里选「像家教一样提问」（英文叫 <code>Learning guide</code>）。它不会直接甩答案，而是反问你小问题，推着你自己想明白。</li>
+</ol>
+<blockquote>
+<p>批注｜上班族怎么拿这 3 招救命？</p>
+<p>明天开会要讲一份 40 页英文报告？别熬夜硬啃，取消勾选别的文件只留它，先让它用大白话列要点。关键数字挨个点小脚标核对原表，上台汇报心里稳得很。</p>
+</blockquote>
+<h2 data-article-section="" id="section-4">第 3 步：保存笔记，生成思维导图和测验</h2>
+<p>以前你是不是也这样：收藏了一堆聊天记录，回头根本翻不着，考前还是得从头抄笔记？</p>
+<p>聊天时只要看见一段讲得贼透彻的回答，立刻点它下面的「存为笔记」（英文叫 <code>Save to note</code>）。它会飞进右边「工具箱」，页码脚标还能继续点开，甚至能一键导进 Google Docs 打印。</p>
+<p>右边「工具箱」（英文叫 <code>Studio</code>）里藏着四件省命神器：</p>
+<ul>
+<li>自动学习指南（Reports）：有干净文字的「文档版」（Document），也有把摘要、测验、闪卡揉在一起的「互动版」（Interactive）（部分账号陆续开放中）。</li>
+<li>一键知识树（Mind Map）：整章内容秒变可展开的思维导图，鼠标点分支一层层扒开，理清前后逻辑快十倍。</li>
+<li>翻转记忆卡（Flashcards）：正面问、反面答，每张标“记住了”或“没记住”。刷完记得只重刷没记住的那几张，绝不浪费时间。</li>
+<li>带解析小测（Quizzes）：除了单选，还新加了简答题（Short answer）和填空题（Fill in the blank）。卡壳点「提示」（Hint），做错点「为什么错」（Explain），直接翻原书讲透。</li>
+</ul>
+<blockquote>
+<p>开头说的「小铅笔」秘密在这儿！</p>
+<p>千万别直接点卡片生成测验，那样只出大路货。先点旁边那个小铅笔图标！点开就能自己选：几道题、多难、重点考哪块。做完题回聊天窗追问一句：“根据我刚才那次测验，我下一步该先补哪块？”它立刻帮你揪出薄弱点。</p>
+</blockquote>
+<blockquote>
+<p>延伸阅读｜漫画功能</p>
+<p>右边面板现在还多了「漫画」功能，可以把笔记直接变成多格漫画。我之前写过一篇完整实战教程，想玩这一块的点这里看 → 【此处贴入你的《NotebookLM 新版漫画实战指南》链接】</p>
+</blockquote>
+<figure><a aria-label="查看大图：Google 官方移动端 Flashcards 与 Quiz 界面截图（红框标注 1/2/3）" href="../assets/articles/2026-12-17-notebooklm-beginners/04.webp"><img alt="Google 官方移动端 Flashcards 与 Quiz 界面截图（红框标注 1/2/3）" decoding="async" height="788" loading="lazy" src="../assets/articles/2026-12-17-notebooklm-beginners/04.webp" width="1400"/></a><figcaption>Google 官方移动端 Flashcards 与 Quiz 界面截图（红框标注 1/2/3）</figcaption></figure>
+<p>看红框标记：① 手机端同步播客、视频、记忆卡和测验；② 右侧就是必点的「小铅笔」图标（先点它设难度和考点）；③ 底部一键切回书架 / 聊天 / 工具箱。</p>
+<h2 data-article-section="" id="section-5">第 4 步：把资料做成播客，选择你想听的内容</h2>
+<p>以前你是不是也这样：一整章书翻开就犯困，恨不得有人坐旁边直接讲给你听？</p>
+<p>「音频总览」（英文叫 Audio Overview）干的就是这事：把几十页资料变成一档两人像老朋友一样聊天的播客节目。</p>
+<p>生成前点开设置弹窗，里面有 4 种完全不同的聊法：</p>
+<figure><a aria-label="查看大图：Audio Overview 四种模式定制弹窗截图（红框标注 1/2/3）" href="../assets/articles/2026-12-17-notebooklm-beginners/05.webp"><img alt="Audio Overview 四种模式定制弹窗截图（红框标注 1/2/3）" decoding="async" height="761" loading="lazy" src="../assets/articles/2026-12-17-notebooklm-beginners/05.webp" width="1161"/></a><figcaption>Audio Overview 四种模式定制弹窗截图（红框标注 1/2/3）</figcaption></figure>
+<p>看红框标记：① 选聊法（深度聊透 / 两分钟速听 / 帮我挑刺 / 正反辩论）；② 选语言和时长；③ 在这里用人话告诉主持人重点聊哪块。</p>
+<ul>
+<li>深度聊透（Deep Dive）：双人把整章聊细，适合没时间预习或走神漏听的课。</li>
+<li>两分钟速听（Brief）：单人两分钟拎完重点，进考场或开会前快速热身。</li>
+<li>帮我挑刺（Critique）：把你自己的论文草稿或工作方案传进去，让两位主持人当评委挑漏洞。</li>
+<li>正反辩论（Debate）：几篇资料观点打架时，一人站一边摆硬道理。</li>
+</ul>
+<p>播起来还有两个加分彩蛋：随时插话提问（英文叫 Interactive / 点 Join，目前仅英文），以及手机端离线下载 + 锁屏播放 + 1.5 倍速，坐地铁刚好听完一章。</p>
+<p>另外 2026 秋还上新了两个实用功能：60 秒动画短片（Video Overview → Short），专门讲透一个难公式（长视频要等 30 分钟以上，电影画风仅限 18+ 且英文）；还有现场录音变笔记（Recorder），直接录下讲课或会议当资料用（录音前记得先征得同意）。</p>
+<h3>2026 年 12 月 16 日官方新功能：沉浸式音频概览（Beta）</h3>
+<p>以前你是不是也觉得：两个 AI 干聊几十页文档虽然省事，但听久了还是有点单调？</p>
+<p>就在 2026 年 12 月 16 日，Google 给 Gemini Notebook 上线了「沉浸式音频概览」（英文叫 Immersive Audio Overviews，Beta 测试版）。顺手提个数字：Google 官方表示，目前用户已经累计生成了超过 2.5 亿份音频概览。</p>
+<p>这次更新不是替换掉原来的双人聊天，而是在保留经典深入探讨（Deep Dive）和简报（Brief）的基础上，多了 3 个很有意思的新玩法：</p>
+<ul>
+<li>能加背景音乐和环境音效了：不再是干巴巴的纯人声朗读，系统会按主题垫上背景配乐和场景音效，听起来更像一档正经制作的音频节目。</li>
+<li>最多 10 位主持人，角色自由搭：你可以自选单人讲述、联合主持，或者主持人 + 嘉宾等多种组合，还能调整口音、语气和说话风格。</li>
+<li>按你的资料推荐「节目形式」：不用自己苦想怎么写要求。它会看你传了啥，主动推荐适合的讲法——比如把单词笔记变成语言小课、把密集报告变成科普讲解、或者把课堂笔记变成纪录片。</li>
+</ul>
+<p>怎么打开来玩（两种入口）：</p>
+<ol>
+<li>打开右侧「工具箱」（<code>Studio</code>）→ 点「音频概览」（<code>Audio Overview</code>） → 按屏幕提示自定义你的节目。在网页版改完提示词后，还能点「生成新预览」（<code>Generate new preview</code>）先听效果（受每日上限限制）。</li>
+<li>懒得翻菜单的话，直接在中间「聊天窗」里打一句：“给我做一份沉浸式音频”（英文原句：<code>Make me an immersive audio.</code>）。</li>
+</ol>
+<figure><a aria-label="查看大图：Gemini Notebook 音频概览新旧模式对照表" href="../assets/articles/2026-12-17-notebooklm-beginners/06.webp"><img alt="Gemini Notebook 音频概览新旧模式对照表" decoding="async" height="781" loading="lazy" src="../assets/articles/2026-12-17-notebooklm-beginners/06.webp" width="1600"/></a><figcaption>Gemini Notebook 音频概览新旧模式对照表</figcaption></figure>
+<p>新旧音频模式一眼对比：经典双人对谈和 2 分钟简报都留着，想听带配乐和多人角色的新玩法选沉浸式测试版。</p>
+<blockquote>
+<p>批注｜为什么你账号里可能还没看到这个按钮？</p>
+<p>这次属于分批推送的 Beta 测试版，且仅限 18+ 账号。按官方说明，Pro 和 Ultra 订阅用户现在已经能在网页端和手机端率先用上，免费用户会在接下来几周陆续开放。因为是慢慢放量，如果你现在点开还没看见，不是账号坏了，再等一阵刷新就行。</p>
+</blockquote>
+<p>等你账号开出来以后，直接抄下面这两段纯中文提示词就能试：</p>
+<h3>沉浸式玩法 1 · 纪录片/故事模式（适合历史、生物、课堂笔记）</h3>
+<pre><code>请把这组课堂笔记做成一档「纪录片」风格的沉浸式音频节目。配一位沉稳的主讲人加两位嘉宾，垫上轻柔的背景音乐和贴合场景的环境音效。先用一个具体的画面或悬念开场，再把核心概念顺着时间线讲清楚，最后留 30 秒总结最容易考的 3 个重点。
+</code></pre>
+<h3>沉浸式玩法 2 · 多角色拆解模式（适合枯燥报告、长 PDF）</h3>
+<pre><code>请把这份长 PDF 改成一档「多角色播客」，安排 1 位主持人带 2 位观点不同的嘉宾（比如一位偏实操、一位专门挑问题）。语气轻松口语化，用适当的背景音乐做章节转场，不要照本宣科念原文。每讲完一个难点，用一句大白话帮听众复述结论。
+</code></pre>
+<figure><a aria-label="查看大图：Gemini Notebook Studio 避坑与高阶玩法速查卡" href="../assets/articles/2026-12-17-notebooklm-beginners/07.webp"><img alt="Gemini Notebook Studio 避坑与高阶玩法速查卡" decoding="async" height="788" loading="lazy" src="../assets/articles/2026-12-17-notebooklm-beginners/07.webp" width="1400"/></a><figcaption>Gemini Notebook Studio 避坑与高阶玩法速查卡</figcaption></figure>
+<p>建议右键保存这张速查卡，忘了哪个功能干嘛用，扫一眼就想起来。</p>
+<h2 data-article-section="" id="section-6">进阶练习：让 NotebookLM 按考纲出题</h2>
+<p>以前你是不是也这样：刷了一堆练习题，结果考试一道没撞上，全白背了？</p>
+<p>原因很简单：以前你只给它课本，它只能像瞎蒙一样押题。现在你顺手把老师的考前复习提纲、教学大纲，或者往年练习卷也塞进左栏「书架」里！</p>
+<ul>
+<li>你要做什么：让测验卷只考老师划的重点。</li>
+<li>鼠标点哪：传好复习提纲/真题 → 点测验旁的小铅笔 → 难度选困难（Hard） → 粘进下面「02 号中文指令」。</li>
+<li>怎么滚雪球：做题 → 问它哪块最弱 → 只针对弱项做闪卡 → 再测一轮。循环两三遍，比干瞪眼念笔记十遍管用。</li>
+</ul>
+<h3>3 个直接套用的场景</h3>
+<ul>
+<li>大学期末考：塞进课件、课本和重点提纲。考前一晚扫一遍指南 → 刷一套困难押题卷 → 只重刷错卡 → 第二天去考场路上 1.5 倍速听昨晚的播客。</li>
+<li>CPA / 法考 / PMP 考证：塞进官方考纲和近 3 年真题。平时只勾真题和考纲，专出“容易掉坑的简答和案例题”，错题当场点「为什么错」翻回原文法条。</li>
+<li>上班族汇报与复盘：塞进项目资料、方案草稿和会议录音（先征得同意）。开评审会前切到播客「帮我挑刺」听一遍，提前堵住容易被老板问倒的漏洞。</li>
+</ul>
+<h2 data-article-section="" id="section-7">6 段核心指令 + 2 段新播客指令</h2>
+<p>不用背英文，把【方括号】里的词换成你自己的资料名，复制粘贴就行。</p>
+<h3>01 · 用大白话讲懂新概念（粘在：中间聊天窗）</h3>
+<pre><code>请只看我左边勾选的资料，用没学过这门课的普通人都能听懂的话，对比讲清【概念A】和【概念B】的区别。
+按这个顺序说：
+1. 一句话讲清各自干嘛用；
+2. 打一个生活比方；
+3. 提醒 3 个最容易搞混的坑，并保留原书页码脚标。
+</code></pre>
+<h3>02 · 照着考纲和真题出卷子（粘在：测验旁小铅笔，难度选困难）</h3>
+<pre><code>只围绕《考前复习提纲》里写的重点出题，语气、难度和陷阱尽量学《历年真题》。多出简答、填空和易混辨析，不要考提纲以外的边角料。
+</code></pre>
+<p>可选英文原句：<code>Only ask about topics on the final exam review sheet. Match the style of the practice exam.</code></p>
+<h3>03 · 帮我挑刺改稿（粘在：聊天窗 或 播客「帮我挑刺」）</h3>
+<pre><code>你现在是较真的评委，只看这份草稿，挑出 5 个最容易被扣分或打回的问题：哪句太跳脱没证据、哪个词前后不一致、别人最可能反问什么。每条引用我的原话，并给一句具体修改建议。
+</code></pre>
+<h3>04 · 让双人播客只聊没听懂的那段（粘在：音频总览重点输入框）</h3>
+<pre><code>这期请重点聊【没听懂的章节】。假设听众昨天没来上课、基础一般，用聊天方式把来龙去脉讲顺，特意提醒 3 个容易考到的坑，节奏轻快点，别念稿子。
+</code></pre>
+<h3>05 · 照着知识树排 3 天复习清单（粘在：中间聊天窗）</h3>
+<pre><code>按“先打基础 → 再连前后关系 → 最后练易错题”的顺序，帮我排一份 3 天复习清单。每天写清：3 个必懂关键词、去哪份文件找答案、以及一道检验我有没有真学会的自测题。
+</code></pre>
+<h3>06 · 做完题后查该先补哪块（粘在：做完测验回聊天窗）</h3>
+<pre><code>根据我刚才那次测验的结果，把错题按“哪块没真懂”归个类。先点名最该补的 2 个薄弱点，再给每个薄弱点各出一道新题让我当场重答。
+</code></pre>
+<p>可选英文原句：<code>Based on my last quiz what should I study next?</code></p>
+<h2 data-article-section="" id="section-8">用之前记住这 4 句大实话</h2>
+<ul>
+<li>别拿它写的字直接当作业交。它是帮你读懂和自测的工具，不是代写。提交前先看清学校或公司规矩。</li>
+<li>关键信息一定点脚标核对原话。锁死在书里只是少胡说，不等于零失误，数字和法条两秒钟查一眼。</li>
+<li>别拖到考前一晚才临时建本子。免费号 5 小时刷新一次额度，撞上限得干等几小时。提前三天放好资料最稳。</li>
+<li>找不到入口就换个人账号。不少学校或公司邮箱默认关掉了它，切回个人 Gmail 就好。</li>
+</ul>
+
+        </div>
+        <footer class="article-end"><p>写于 2026-12-17 · 诺诺</p><div><a href="../index.html#writings">← 返回随笔</a><a href="../archive.html">浏览归档 →</a></div></footer>
+      </div>
+    </div>
+  </article>
+</main>
+<button class="article-top" type="button" data-back-top aria-label="回到文章顶部">↑</button>
+<script src="../article.js"></script>
+</body>
+</html>

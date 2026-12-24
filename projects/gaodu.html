@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="我做的开源 Obsidian 插件。一篇带图笔记，分别预览和排版，再送到 X 长文与微信公众号草稿箱。">
+  <meta name="theme-color" content="#ffffff">
+  <title>我的稿渡插件 · NUO NOTES</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20x='3'%20y='3'%20width='26'%20height='26'%20fill='white'%20stroke='%232457d6'/%3E%3Ctext%20x='8'%20y='24'%20font-size='22'%20font-family='serif'%20fill='%232457d6'%3EN%3C/text%3E%3C/svg%3E">
+  <script>(function(){var t=localStorage.getItem('nuo-demo-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=LXGW+WenKai:wght@400;700&amp;family=Noto+Serif+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="../article.css">
+  <link rel="stylesheet" href="../reading-refinement.css">
+  <link rel="stylesheet" href="../article-content.css">
+
+  <link rel="alternate" type="application/rss+xml" title="诺诺的小博客空间" href="../feed.xml">
+  <link rel="canonical" href="https://nuodve.xyz/projects/gaodu.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="我的稿渡插件">
+  <meta property="og:description" content="我做的开源 Obsidian 插件。一篇带图笔记，分别预览和排版，再送到 X 长文与微信公众号草稿箱。">
+  <meta property="og:url" content="https://nuodve.xyz/projects/gaodu.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="https://nuodve.xyz/assets/articles/2026-12-12-gaodu-publishing-workflow/cover.webp">
+  <meta property="og:image:width" content="2000">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="稿渡 Obsidian 插件封面">
+</head>
+<body class="article-page">
+  <a class="skip-link" href="#article-body">跳到正文</a>
+  <div class="article-progress" aria-hidden="true"><span></span></div>
+  <header class="site-header article-header" data-header>
+    <a class="brand" href="../index.html" aria-label="返回 NUO NOTES 首页"><span class="brand-mark">N</span><span><strong>诺诺的小博客空间</strong><small>NUO NOTES</small></span></a>
+    <nav class="desktop-nav" aria-label="文章导航"><a href="../index.html#writings">随笔</a><a class="is-active" href="../index.html#projects">作品</a><a href="../archive.html">归档</a><a href="../ai-resources.html">资源库</a><a href="../about.html">关于</a></nav>
+    <div class="header-actions"><button class="icon-button" type="button" data-theme-toggle aria-label="切换深浅主题"><svg class="sun" viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg><svg class="moon" viewbox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.3 8.3 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"></path></svg></button><a class="article-close" href="../index.html#writings" aria-label="返回随笔列表">返回 <span>↙</span></a></div>
+  </header>
+<main>
+  <article>
+    <header class="article-hero migrated-hero article-hero--text">
+      <div class="article-hero__grid"><div class="article-hero__copy">
+        <a class="article-back" href="../index.html#projects">← 返回作品</a>
+        <p class="article-kicker">开源作品</p>
+        <h1>我的稿渡插件</h1>
+        <p class="article-deck">我做的开源 Obsidian 插件。一篇带图笔记，分别预览和排版，再送到 X 长文与微信公众号草稿箱。</p>
+        <div class="article-tags"><span>Obsidian</span><span>X 长文</span><span>微信公众号</span></div>
+      </div></div>
+    </header>
+    <div class="article-layout">
+      <aside class="article-toc" aria-label="页面目录"><p>目录</p><nav><a href="#workflow" data-toc>一篇原稿，两个平台</a><a href="#install" data-toc>下载与安装</a><a href="#reading" data-toc>上手与开发记录</a></nav></aside>
+      <div class="article-prose migrated-prose" id="article-body">
+        <div class="migrated-content">
+<p>我在 Obsidian 里写长文。以前一篇稿子发完 X，切到公众号还得重新调格式、插一遍图。我做了稿渡，把这些重复操作放到同一个写作工作台里。同一份带图笔记可以分别预览，再送到两个平台的草稿箱，最后由自己到平台检查、发布。</p>
+<h2 id="workflow" data-article-section>一篇原稿，两个平台</h2>
+<ul>
+  <li><strong>X 长文</strong>：先看预览和格式提示，再通过本地中继和 Chrome 扩展，把标题、正文、封面和配图送进 X 长文草稿箱。</li>
+  <li><strong>微信公众号</strong>：预览手机上的排版，把调好的字体、间距和配色存成预设。可以复制图文到后台，也可以在配置草稿接口后直接送进草稿箱。</li>
+  <li><strong>可选的 AI 校对、润色与排版</strong>：接入自己的模型服务后，逐条检查建议、逐段决定是否采纳。</li>
+</ul>
+<figure><a href="../assets/articles/2026-12-12-gaodu-publishing-workflow/01.webp" aria-label="查看大图：稿渡工作台实拍，顶部可在 X 文章和微信公众号预览之间切换"><img src="../assets/articles/2026-12-12-gaodu-publishing-workflow/01.webp" alt="稿渡工作台实拍，顶部可在 X 文章和微信公众号预览之间切换" width="2640" height="1720" loading="lazy" decoding="async"></a><figcaption>稿渡工作台实拍，顶部可在 X 文章和微信公众号预览之间切换</figcaption></figure>
+<h2 id="install" data-article-section>下载与安装</h2>
+<p>先在桌面版 Obsidian 安装稿渡。使用 X 长文时，再安装同版本的 Chrome 扩展并配置中继。只使用公众号排版时，Obsidian 插件就够了。</p>
+<ul>
+  <li><a href="https://github.com/nuonuo005/gaodu/releases/latest">下载最新安装包</a></li>
+  <li><a href="https://github.com/nuonuo005/gaodu/blob/main/README.zh-CN.md#安装与使用">查看中文安装说明</a></li>
+  <li><a href="https://github.com/nuonuo005/gaodu">GitHub 源码与项目致谢</a></li>
+</ul>
+<h2 id="reading" data-article-section>上手与开发记录</h2>
+<ul>
+  <li><a href="../posts/2026-12-05-gaodu-user-guide.html">稿渡图解使用手册</a></li>
+  <li><a href="../posts/2026-12-12-gaodu-publishing-workflow.html">我的双平台发稿流程</a></li>
+  <li><a href="../posts/2026-12-15-gaodu-iteration.html">配图上传失败后，我怎么改稿渡</a></li>
+</ul>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+<button class="article-top" type="button" data-back-top aria-label="回到文章顶部">↑</button>
+<script src="../article.js"></script>
+</body>
+</html>
